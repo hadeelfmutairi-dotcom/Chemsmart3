@@ -1,0 +1,681 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة القيم | قيمي تصنع أثري</title>
+<meta name="description" content="منصة رقمية تفاعلية لتعزيز القيم: من القصة إلى الممارسة، ومن الممارسة إلى الأثر.">
+<meta name="theme-color" content="#0f5c45">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23c9a227'/%3E%3Ccircle cx='20' cy='20' r='14.5' fill='%230f5c45'/%3E%3Cpath d='M20 8c-5 6-5 11 0 15 5-4 5-9 0-15z' fill='%23e8c766'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>:root{--g9:#0b3d2e;--g8:#0f5c45;--g7:#13724f;--g5:#2e9d6b;--g1:#e7f4ee;--g0:#f4faf7;--gold:#c9a227;--gold2:#e8c766;--gold0:#fbf4dc;--ink:#1d2b26;--mut:#5d6e67;--line:#d7e6df;--red:#b23a3a;--card:#fff;--sea1:#cfeee6;--sea2:#a9dfd2}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Tajawal',system-ui,sans-serif;background:var(--g0);color:var(--ink);direction:rtl;line-height:1.7;font-size:16px;-webkit-text-size-adjust:100%}
+h1,h2,h3,.kufi{font-family:'Reem Kufi','Tajawal',sans-serif;font-weight:700;line-height:1.35;margin:.2em 0 .4em}
+a{color:var(--g7)}button,input,textarea,select{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header.top{background:var(--g8);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px #0003}
+header.top .wrap{display:flex;align-items:center;gap:10px;min-height:58px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;color:#fff;text-decoration:none;font-family:'Reem Kufi';font-size:20px}
+.brand small{font-family:Tajawal;font-size:12px;opacity:.85;display:block;margin-top:-4px}
+.brand svg{width:34px;height:34px}
+.nav{margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nav a,.nav button{color:#fff;text-decoration:none;background:#ffffff1a;border:0;border-radius:999px;padding:5px 12px;font-size:14px;cursor:pointer}
+.nav a:hover,.nav button:hover{background:#ffffff33}
+.demo-bar{background:var(--gold0);border-bottom:1px solid var(--gold2);color:#6b5310;font-size:14px;padding:6px 0;text-align:center}
+.demo-bar b{color:#4d3a05}.demo-bar button{background:none;border:1px solid #b8962a;border-radius:6px;padding:0 8px;margin:0 4px;cursor:pointer;color:#4d3a05}
+main{padding:18px 0 60px;min-height:70vh}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 18px;background:var(--g7);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;font-size:15px;transition:.15s}
+.btn:hover{background:var(--g8);transform:translateY(-1px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.gold{background:var(--gold);color:#2b2105}.btn.gold:hover{background:#b48f1d}
+.btn.ghost{background:#fff;color:var(--g8);border:1.5px solid var(--g5)}.btn.ghost:hover{background:var(--g1)}
+.btn.sm{padding:5px 12px;font-size:13px;border-radius:9px}.btn.red{background:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 2px 0 #0b3d2e0a}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.hero{background:radial-gradient(1200px 400px at 80% -10%,#2e9d6b55,transparent),linear-gradient(160deg,var(--g9),var(--g8) 60%,#16805a);color:#fff;border-radius:24px;padding:30px 22px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:0}.hero h1 span{color:var(--gold2)}
+.hero .tag{font-size:clamp(15px,2.4vw,19px);opacity:.92}
+.hero .welcome{display:inline-block;background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:6px 16px;margin:12px 0 18px;font-size:15px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px}
+.hero .acts .btn.ghost{background:#ffffff14;color:#fff;border-color:#ffffff55}
+.hero svg.deco{position:absolute;left:-30px;bottom:-30px;width:300px;opacity:.18;pointer-events:none}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.stat b{display:block;font-family:'Reem Kufi';font-size:30px;color:var(--g8)}.stat span{color:var(--mut);font-size:14px}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12.5px;background:var(--g1);color:var(--g8);font-weight:700}
+.pill.gold{background:var(--gold0);color:#7a5c07}.pill.red{background:#fbe5e5;color:var(--red)}.pill.gray{background:#eef1f0;color:#55625d}
+.muted{color:var(--mut)}.small{font-size:13.5px}.center{text-align:center}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+label{display:block;font-weight:700;margin:10px 0 4px;font-size:14.5px}
+input,textarea,select{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--g5);border-color:transparent}
+textarea{min-height:90px;resize:vertical}
+.err{color:var(--red);font-weight:700;min-height:1.4em;font-size:14px}.ok{color:var(--g7);font-weight:700}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.tabs button{border:0;background:transparent;padding:7px 14px;border-radius:10px;cursor:pointer;color:var(--mut);font-weight:700}
+.tabs button.on{background:var(--g8);color:#fff}
+.bar{height:12px;background:#e3efe9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--g5),var(--gold));border-radius:99px;transition:width .6s}
+.map-wrap{max-width:600px;margin:0 auto;background:linear-gradient(180deg,var(--sea1),var(--sea2));border-radius:24px;padding:8px;position:relative;overflow:hidden;border:1px solid #9fd3c6}
+.map-wrap svg{width:100%;height:auto;display:block}
+.isl{cursor:pointer;transition:transform .2s}.isl:hover{transform:translateY(-3px)}.isl.locked{cursor:not-allowed;opacity:.55;filter:grayscale(.7)}
+.isl text{font-family:'Tajawal';font-weight:800}
+.choice{display:block;width:100%;text-align:right;border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;margin:8px 0;cursor:pointer;font-size:15.5px;transition:.15s}
+.choice:hover{border-color:var(--g5);background:var(--g0)}.choice.good{border-color:var(--g5);background:var(--g1)}.choice.bad{border-color:#e2b0b0;background:#fdf3f3}
+.outcome{border-radius:14px;padding:14px;margin-top:10px;border-inline-start:5px solid var(--g5);background:var(--g1)}.outcome.bad{border-color:#d07a7a;background:#fdf1f1}
+.story-scene{max-width:620px;margin-inline:auto;border-radius:16px;overflow:hidden;background:var(--g1);margin-bottom:12px}.story-scene svg{display:block;width:100%;height:auto}
+.stamp{width:100%;aspect-ratio:1;border-radius:50%;border:3px dashed #c8d8d1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:12.5px;color:#9aaba4;position:relative;background:#fff}
+.stamp.on{border:3px double var(--g7);color:var(--g8);background:radial-gradient(circle,#fff 55%,var(--g1));transform:rotate(-8deg)}
+.stamp .ic{font-size:28px;line-height:1}.stamp.on .ic{filter:none}.stamp:not(.on) .ic{filter:grayscale(1);opacity:.4}
+.stamp .fam{position:absolute;bottom:-6px;left:-6px;background:var(--gold);color:#fff;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid #fff;transform:rotate(8deg)}
+.passport{background:linear-gradient(135deg,var(--g9),var(--g7));color:#fff;border-radius:18px;padding:18px;position:relative;overflow:hidden}
+.passport .gold-line{height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);margin:10px 0}
+.badge{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.badge .medal{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--gold) 70%);box-shadow:inset 0 -3px 0 #0002;flex:none}
+.badge.off{opacity:.45;filter:grayscale(1)}
+.stars button{background:none;border:0;font-size:26px;cursor:pointer;color:#ccc;padding:0 2px}.stars button.on{color:var(--gold)}
+.scale{display:flex;gap:4px;flex-wrap:wrap}.scale label{flex:1;min-width:58px;margin:0;font-weight:500;font-size:13px;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:6px 2px;cursor:pointer}
+.scale input{display:none}.scale label:has(input:checked){background:var(--g7);color:#fff;border-color:var(--g7)}
+.q{padding:12px 0;border-bottom:1px dashed var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th{background:var(--g1);color:var(--g9)}
+.tbl{overflow-x:auto}
+.wall-post{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line);position:relative}
+.wall-post:before{content:'❝';position:absolute;top:-6px;left:10px;font-size:34px;color:var(--gold2)}
+.ev-img{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line)}
+.kpi{border-radius:16px;padding:14px;background:#fff;border:1px solid var(--line)}.kpi b{font-family:'Reem Kufi';font-size:26px;color:var(--g8)}.kpi .f{font-size:12px;color:var(--mut)}
+.dim{border-top:4px solid var(--g5)}.dim.d2{border-color:#3a7bd5}.dim.d3{border-color:var(--gold)}.dim.d4{border-color:#9b59b6}
+.note{background:var(--gold0);border:1px solid var(--gold2);border-radius:12px;padding:10px 14px;font-size:14px;color:#5a4508}
+.lock-note{background:#f1f5f3;border-radius:12px;padding:10px;color:var(--mut)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--g9);color:#fff;padding:10px 18px;border-radius:12px;z-index:99;box-shadow:0 6px 20px #0004;max-width:92vw}
+.cert{background:#fff;border:10px double var(--gold);border-radius:8px;padding:30px;text-align:center;position:relative}
+.cert h1{color:var(--g8);font-size:38px}.cert .nm{font-family:'Reem Kufi';font-size:34px;color:#7a5c07;border-bottom:2px solid var(--gold2);display:inline-block;padding:0 20px}
+footer{background:var(--g9);color:#cfe3da;font-size:13.5px;padding:18px 0;text-align:center}footer a{color:var(--gold2)}
+.hide{display:none!important}
+.step-list li{margin:4px 0}
+.chart-legend{display:flex;gap:14px;font-size:13px;color:var(--mut);flex-wrap:wrap}.chart-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:4px;vertical-align:-1px}
+@media(max-width:600px){header.top .wrap{padding-top:6px;padding-bottom:6px}.nav a,.nav button{font-size:13px;padding:4px 10px}.card{padding:14px}.hero{padding:22px 16px}}
+@media print{header.top,.demo-bar,footer,.noprint,.tabs{display:none!important}body{background:#fff}main{padding:0}.card{box-shadow:none;break-inside:avoid}.wrap{max-width:none}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="#home"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c9a227"/><circle cx="20" cy="20" r="14.5" fill="#0f5c45"/><path d="M20 8c-5 6-5 11 0 15 5-4 5-9 0-15z" fill="#e8c766"/><path d="M10 27c4-2 8-2 10 0 2-2 6-2 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>رحلة القيم<small>قيمي تصنع أثري</small></span></a><nav class="nav" id="nav"></nav></div></header>
+<div id="demobar"></div>
+<main><div class="wrap" id="app"><p class="center muted" style="padding:60px 0">جارٍ التحميل…</p></div></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>// محتوى رحلة القيم الافتراضي (قابل للتعديل من لوحة المنسقة)
+window.QV_DEFAULT = {
+ meta:{title:'رحلة القيم',slogan:'قيمي تصنع أثري',tag:'من القصة إلى الممارسة… ومن الممارسة إلى الأثر',welcome:'كل قيمة نعيشها اليوم تصنع أثرًا جميلًا في الغد',
+  school:'الثانوية الثامنة بجدة',coordinator:'سعدى متعب المطيري',principal:'عفاف فرج الحربي',
+  note:'القيم المعروضة مقترحة للتصميم الأولي، وتُطابق مع أحدث دليل معتمد من وزارة التعليم قبل الإطلاق.'},
+ weeks:[{w:1,v:'respect',start:'',end:''},{w:2,v:'responsibility',start:'',end:''},{w:3,v:'cooperation',start:'',end:''},{w:4,v:'honesty',start:'',end:''}],
+ messages:['تصرّفٌ صغير… أثرٌ كبير','القيمة الحقيقية هي ما نمارسه عندما لا يرانا أحد','بيتنا ومدرستنا مساحة لصناعة القيم'],
+ values:[
+ {id:'respect',name:'الاحترام',icon:'🤝',color:'#2e9d6b',badge:'سفيرة الاحترام',
+  story:{title:'كلمة تصنع فرقًا',scene:'class',text:'في حصة النشاط، قدّمت «جنى» فكرة مشروعها بصوتٍ متردد. علّقت إحدى الزميلات ساخرة: «فكرة قديمة… ما فيها جديد!» فضحكت بعض الطالبات، وسكتت جنى ووجهها محمر. كنتِ تجلسين بجوارها.',
+   choices:[{t:'أضحك مع البقية حتى لا أبدو مختلفة',good:false,outcome:'شعرت جنى بالوحدة، وتشجّعت الزميلة على تكرار السخرية.',explain:'الضحك على جرح الآخرين يشارك في الإساءة ولو لم نقصد.'},
+    {t:'أتجاهل الموقف وأكمل عملي',good:false,outcome:'مرّ الموقف، لكن جنى لم تشارك بعدها في أي نشاط.',explain:'الصمت أحيانًا يُفهم موافقة؛ وكلمة لطيفة كانت ستغيّر الكثير.'},
+    {t:'أقول بهدوء: «فكرة جنى فيها جانب جميل، ممكن نطوّرها معًا»',good:true,outcome:'هدأ الفصل، وابتسمت جنى، واعتذرت الزميلة لاحقًا.',explain:'الاحترام كلمة طيبة تحفظ كرامة الآخر دون أن نجرح أحدًا.'}]},
+  school:{title:'كلماتي الإيجابية',desc:'استخدمي ثلاث عبارات تقدير مختلفة مع زميلاتك أو معلماتك خلال الأسبوع، ودوّني الموقف وأثره.'},
+  home:{title:'استماع بلا مقاطعة',desc:'خصّصي حديثًا يوميًا مع أحد أفراد أسرتك تستمعين فيه دون مقاطعة أو انشغال بالجوال، لمدة 5 أيام.'},
+  parent:{activity:'تبادلوا في الأسرة «بطاقة شكر» يكتب فيها كل فرد موقفًا احترمه فيه الآخر هذا الأسبوع.',dialogue:['ما الكلمة التي تتمنين أن يسمعها كل شخص منا يوميًا؟','متى شعرتِ أن أحدًا احترم رأيك رغم اختلافه معك؟','كيف نختلف في البيت دون أن نجرح بعضنا؟']},
+  item:'أتحدث مع زميلاتي بكلمات تحترم مشاعرهن حتى عند الاختلاف',pitem:'تتحدث ابنتي مع أفراد الأسرة بأسلوب محترم حتى عند الاختلاف'},
+ {id:'responsibility',name:'المسؤولية',icon:'🎯',color:'#1f7a8c',badge:'قدوة المسؤولية',
+  story:{title:'من المسؤول؟',scene:'school',text:'بعد الفسحة، وجدتِ ركن القراءة في الممر مبعثرًا: كتب على الأرض وأكواب فارغة على الطاولة. قالت صديقتك: «ليس من شأننا، عاملة النظافة ستأتي».',
+   choices:[{t:'أوافق صديقتي وأمضي',good:false,outcome:'بقي الركن مهملًا حتى نهاية اليوم، وتلفت بعض الكتب.',explain:'انتظار الآخرين ليصلحوا ما نراه يضعف شعورنا بالمسؤولية.'},
+    {t:'أرتّب الكتب وأرمي الأكواب في سلة المهملات، وأقترح لافتة تذكير',good:true,outcome:'عاد الركن جميلًا، وتبنّت المعلمة فكرة اللافتة.',explain:'المسؤولية أن نبادر لما نستطيع، ونبحث عن حل يمنع تكرار المشكلة.'},
+    {t:'أصوّر الفوضى وأنشرها في مجموعة الفصل ساخرة',good:false,outcome:'انتشرت الصورة وتضايقت الطالبات، ولم يُرتّب الركن.',explain:'النقد الساخر لا يحل المشكلة، والتصوير قد يمس خصوصية الآخرين.'}]},
+  school:{title:'مكاني مسؤوليتي',desc:'تعهّدي بالعناية بمكان محدد في الفصل أو المدرسة (طاولتك، رف، ركن) طوال الأسبوع، ودوّني ما فعلتِه كل يوم.'},
+  home:{title:'مهمة الأيام الخمسة',desc:'اتفقي مع ولي أمرك على مهمة منزلية واحدة تنفذينها يوميًا لمدة 5 أيام دون تذكير.'},
+  parent:{activity:'اتفقوا على مهمة منزلية لابنتكم لمدة خمسة أيام، وتابعوا التزامها ثم اختموا جوازها.',dialogue:['ما الموقف الذي شعرتِ فيه أنك تحملتِ مسؤولية حقيقية هذا الأسبوع؟','ما المهمة التي تحبين أن تكون مسؤوليتك في البيت؟','ماذا يحدث إذا انتظر كلٌّ منا غيره ليبدأ؟']},
+  item:'أبادر إلى أداء مهامي دون انتظار تذكير',pitem:'تنجز ابنتي المهام المتفق عليها في المنزل دون تذكير'},
+ {id:'honesty',name:'الصدق والأمانة',icon:'💎',color:'#b8892b',badge:'أمينة الرحلة',
+  story:{title:'وجدتُ شيئًا ليس لي',scene:'school',text:'في ممر المدرسة الخالي، وجدتِ محفظة صغيرة فيها مئة ريال وبطاقة مكتبة باسم طالبة لا تعرفينها.',
+   choices:[{t:'أحتفظ بالمبلغ، فلا أحد رآني',good:false,outcome:'بقيت صاحبة المحفظة قلقة طوال اليوم، وبقي ضميرك مثقلًا.',explain:'الأمانة ما نفعله حين لا يرانا أحد؛ والمال الذي ليس لنا لا يحل لنا.'},
+    {t:'أتركها مكانها دون إبلاغ أحد',good:false,outcome:'أخذتها طالبة أخرى، ولم تعد إلى صاحبتها.',explain:'ترك الأمانة دون إبلاغ قد يعرضها للضياع؛ الأمانة تحتاج تصرفًا.'},
+    {t:'أسلّمها للإدارة المدرسية فورًا',good:true,outcome:'استدعت الإدارة صاحبتها، فعادت إليها المحفظة كاملة وشكرتك.',explain:'تسليم ما نجده للجهة المسؤولة يحفظ الحقوق ويبني الثقة.'}]},
+  school:{title:'أمانتي مسؤوليتي',desc:'سجّلي موقفًا حقيقيًا طبقتِ فيه الأمانة أو الصدق هذا الأسبوع، دون ذكر أسماء أو تفاصيل تمس خصوصية أحد.'},
+  home:{title:'وعد الصدق',desc:'التزمي بقول الحقيقة في البيت حتى في المواقف الصعبة لمدة أسبوع، واكتبي موقفًا واحدًا شعرتِ فيه بقيمة الصدق.'},
+  parent:{activity:'احكوا لابنتكم موقفًا من حياتكم دفعتم فيه ثمن الصدق، وكيف كانت النتيجة.',dialogue:['هل الكذبة الصغيرة صغيرة فعلًا؟','كيف نتصرف إذا وجدنا شيئًا ليس لنا؟','ما الذي يجعلنا نثق بشخص ما؟']},
+  item:'أعيد ما ليس لي وأقول الحقيقة حتى لو لم يرني أحد',pitem:'تصدق ابنتي في حديثها معنا حتى في المواقف الصعبة'},
+ {id:'cooperation',name:'التعاون',icon:'🧩',color:'#3a7bd5',badge:'نجمة التعاون',
+  story:{title:'بيتنا مسؤوليتنا جميعًا',scene:'home',text:'يوم الجمعة، تستعد أسرتك لاستقبال الضيوف. الأم في المطبخ، والأب يرتب المجلس، وأخوك الصغير يلعب. أمامك مذاكرة لاختبار الأحد.',
+   choices:[{t:'أغلق باب غرفتي وأذاكر، فهذا أهم',good:false,outcome:'أُنجز العمل متأخرًا وتعبت أمك كثيرًا.',explain:'الواجب مهم، لكن تنظيم الوقت يتيح لنا الجمع بين المذاكرة والمساعدة.'},
+    {t:'أقترح توزيع المهام: أرتب الطاولة وأشغل أخي معي، ثم أذاكر بعد الظهر',good:true,outcome:'انتهى التحضير مبكرًا، وجلستِ للمذاكرة براحة، وشكرك الجميع.',explain:'التعاون يقسّم الحمل فيخفّ على الجميع، ويقوّي روح الأسرة.'},
+    {t:'أساعد قليلًا وأنا متضايقة وأتذمر',good:false,outcome:'أُنجزت بعض المهام، لكن الجو أصبح متوترًا.',explain:'المساعدة بنفس طيبة تصنع فرقًا أكبر من المساعدة مع التذمر.'}]},
+  school:{title:'يدٌ مع يد',desc:'شاركي في عمل جماعي داخل الفصل (مشروع، ترتيب، مساعدة زميلة في درس)، ودوّني دورك وما أضافه الفريق.'},
+  home:{title:'جدول الأسرة',desc:'اقترحي على أسرتك جدولًا أسبوعيًا لتوزيع مهمة منزلية، ونفّذي نصيبك منه.'},
+  parent:{activity:'نفذوا مع ابنتكم مهمة منزلية مشتركة (طبخة، ترتيب، زراعة) مع توزيع الأدوار.',dialogue:['ما المهمة التي ننجزها معًا أسرع مما ننجزها فرادى؟','كيف نوزع المهام بعدل بيننا؟','متى ساعدكِ أحد دون أن تطلبي؟']},
+  item:'أشارك زميلاتي وأسرتي في إنجاز الأعمال المشتركة',pitem:'تبادر ابنتي إلى مشاركة الأسرة في الأعمال المنزلية'},
+ {id:'discipline',name:'الانضباط',icon:'⏰',color:'#6a5acd',badge:'رمز الانضباط',
+  story:{title:'خمس دقائق فقط',scene:'home',text:'الساعة 11 ليلًا، ولديك اختبار صباحًا. تصلك رسالة: «ادخلي بسرعة، المقطع الجديد نزل!»',
+   choices:[{t:'أدخل خمس دقائق فقط',good:false,outcome:'امتدت الدقائق إلى ساعة، واستيقظتِ متأخرة متعبة.',explain:'الانضباط قرار صغير في اللحظة المناسبة يحمينا من خسارة كبيرة.'},
+    {t:'أرد: «بكرة إن شاء الله»، وأضع الجوال بعيدًا وأنام',good:true,outcome:'استيقظتِ نشيطة ووصلتِ مبكرًا، وأديتِ الاختبار بتركيز.',explain:'من ينظم وقته يتحكم في يومه، ولا تتحكم فيه المغريات.'},
+    {t:'أؤجل النوم وأذاكر بعد المقطع',good:false,outcome:'سهرتِ طويلًا وضعف تركيزك في الاختبار.',explain:'السهر يضعف الذاكرة والتركيز؛ النوم الكافي جزء من الانضباط.'}]},
+  school:{title:'في الموعد',desc:'التزمي بالحضور قبل الطابور، وتسليم الواجبات في موعدها طوال الأسبوع، وسجّلي التزامك يوميًا.'},
+  home:{title:'جدولي اليومي',desc:'صمّمي جدولًا يوميًا للنوم والمذاكرة واستخدام الجوال، والتزمي به 5 أيام.'},
+  parent:{activity:'اتفقوا مع ابنتكم على وقت ثابت للنوم ووقت محدد للأجهزة طوال الأسبوع.',dialogue:['ما أكثر ما يضيع وقتنا يوميًا؟','كيف نساعد بعضنا على الالتزام بالمواعيد؟','ما فائدة النوم المبكر برأيك؟']},
+  item:'ألتزم بمواعيد الحضور والنوم وتسليم المهام',pitem:'تلتزم ابنتي بمواعيد النوم واستخدام الأجهزة المتفق عليها'},
+ {id:'tolerance',name:'التسامح',icon:'🕊️',color:'#9b59b6',badge:'روح التسامح',
+  story:{title:'الرسالة الخاطئة',scene:'class',text:'أرسلت صديقتك المقربة بالخطأ رسالة في مجموعة الفصل تنتقد فيها طريقتك في العرض. اعتذرت فورًا وقالت إنها كانت متوترة.',
+   choices:[{t:'أرد عليها برسالة أقسى أمام الجميع',good:false,outcome:'تحولت المجموعة إلى ساحة خلاف، وخسرتِ صديقتك.',explain:'الرد بالمثل يكبر المشكلة؛ التسامح يطفئها.'},
+    {t:'أقبل اعتذارها، وأتحدث معها بهدوء على انفراد عما ضايقني',good:true,outcome:'عادت صداقتكما أقوى، وتعلمت كل منكما شيئًا جديدًا.',explain:'التسامح لا يعني السكوت عن الخطأ، بل معالجته بهدوء وطيّ صفحته.'},
+    {t:'أقاطعها دون كلام',good:false,outcome:'بقي الجرح مفتوحًا، وشعرتما كلتاكما بالحزن.',explain:'المقاطعة تؤجل الألم ولا تعالجه.'}]},
+  school:{title:'صفحة جديدة',desc:'بادري بتسامح أو اعتذار لطيف مع زميلة حدث بينكما سوء فهم، أو ساعدي في الصلح بين زميلتين، ودوّني ما شعرتِ به.'},
+  home:{title:'عفوٌ في البيت',desc:'إذا حدث خلاف مع أحد إخوتك هذا الأسبوع، كوني أول من يبادر بالصلح، واكتبي ما حدث.'},
+  parent:{activity:'شاركوا ابنتكم موقفًا سامحتم فيه أحدًا، وكيف أثّر ذلك في علاقتكم به.',dialogue:['هل التسامح ضعف أم قوة؟ ولماذا؟','كيف نعتذر بطريقة صادقة؟','ما الموقف الذي تمنيتِ أن يسامحك فيه أحد؟']},
+  item:'أتقبل اعتذار من أخطأ في حقي وأبادر بالصلح',pitem:'تبادر ابنتي بالصلح مع إخوتها بعد الخلاف'},
+ {id:'ihsan',name:'الإحسان',icon:'🌿',color:'#27ae60',badge:'محسنة متميزة',
+  story:{title:'زميلة جديدة',scene:'school',text:'انضمت إلى فصلكم طالبة جديدة من مدينة أخرى. في الفسحة جلست وحدها، ولم تقترب منها أي طالبة.',
+   choices:[{t:'أنتظر حتى تبادر هي بالتعارف',good:false,outcome:'قضت أسبوعها الأول وحيدة، وطلبت النقل من الفصل.',explain:'الإحسان مبادرة؛ لا ينتظر أن يُطلب منه.'},
+    {t:'أدعوها للجلوس معنا وأعرّفها على المدرسة',good:true,outcome:'شعرت بالترحيب، وأصبحت من أقرب صديقاتك.',explain:'الإحسان أن نعامل الناس بأفضل مما ننتظر منهم.'},
+    {t:'أتحدث عنها مع صديقاتي من بعيد',good:false,outcome:'شعرت بنظراتكن، فزادت عزلتها.',explain:'الحديث عن الآخرين في غيابهم يجرح ولا يبني.'}]},
+  school:{title:'لمسة إحسان',desc:'قدّمي ثلاثة أعمال إحسان خفية في المدرسة (مساعدة، كلمة طيبة، تنظيم) دون انتظار شكر، ودوّنيها.'},
+  home:{title:'إحسان لأهلي',desc:'قدّمي لوالديك أو أحد أجدادك عملًا يسعدهم دون أن يطلبوه، وصفي أثره.'},
+  parent:{activity:'زوروا مع ابنتكم قريبًا كبيرًا في السن أو اتصلوا به، واجعلوها تقود الحديث.',dialogue:['ما أجمل معروف قدمه لك أحد؟','كيف نحسن لمن أساء إلينا؟','ما الإحسان الذي نستطيع تقديمه لجيراننا؟']},
+  item:'أبادر بمساعدة الآخرين دون انتظار مقابل',pitem:'تبادر ابنتي بمساعدة أفراد الأسرة دون طلب'},
+ {id:'giving',name:'العطاء والتطوع',icon:'🎁',color:'#e67e22',badge:'سفيرة العطاء',
+  story:{title:'حملة الشتاء',scene:'community',text:'أعلنت المدرسة حملة لجمع ملابس شتوية لأسر محتاجة، ويحتاج الفريق متطوعات للفرز والتغليف بعد الدوام يومين.',
+   choices:[{t:'أتبرع بملابس وأشارك في الفرز يومًا واحدًا على الأقل',good:true,outcome:'وصلت الملابس مرتبة لأربعين أسرة، وشعرتِ بسعادة لا تُنسى.',explain:'العطاء بالوقت والجهد لا يقل عن العطاء بالمال.'},
+    {t:'أتبرع بملابس قديمة متسخة لأتخلص منها',good:false,outcome:'استُبعدت الملابس لعدم صلاحيتها.',explain:'العطاء الحقيقي أن نقدم ما نرضاه لأنفسنا.'},
+    {t:'أنشر عن الحملة فقط دون مشاركة',good:false,outcome:'وصل الإعلان لكثيرين، لكن الفريق بقي يحتاج أيدي.',explain:'النشر مفيد، لكن المشاركة الفعلية تصنع الأثر الأكبر.'}]},
+  school:{title:'ساعة عطاء',desc:'تطوعي ساعة على الأقل في نشاط مدرسي أو مجتمعي (مكتبة، حملة، مساعدة معلمة)، ودوّني ما قدمتِه.'},
+  home:{title:'صندوق العطاء',desc:'جهّزي مع أسرتك صندوقًا لأغراض صالحة يمكن التبرع بها عبر جهة موثوقة.'},
+  parent:{activity:'شاركوا ابنتكم في عمل تطوعي عائلي أو تبرع عبر جهة رسمية موثوقة.',dialogue:['ما الذي يمكن أن نقدمه دون مال؟','كيف نختار الجهة الموثوقة للتبرع؟','كيف يشعر الإنسان بعد العطاء؟']},
+  item:'أشارك في أعمال تطوعية أو أقدم وقتي لخدمة الآخرين',pitem:'تشارك ابنتي في أعمال تطوعية أو مبادرات خيرية'},
+ {id:'property',name:'المحافظة على الممتلكات العامة',icon:'🏫',color:'#16a085',badge:'حارسة المكان',
+  story:{title:'المقعد المكسور',scene:'community',text:'في حديقة الحي، وجدتِ مقعدًا مكسورًا وكتابات مشوّهة على الجدار، وبعض الأطفال يرمون الحجارة على مصباح الإنارة.',
+   choices:[{t:'أتجاهل الأمر، فهو ليس من شأني',good:false,outcome:'انطفأ المصباح وأصبحت الحديقة مظلمة ليلًا.',explain:'الممتلكات العامة ملك للجميع، وحمايتها مسؤولية الجميع.'},
+    {t:'أنصح الأطفال بلطف، وأبلغ الجهة المختصة عبر تطبيق «بلدي»',good:true,outcome:'توقف الأطفال، وأُصلح المصباح والمقعد خلال أيام.',explain:'الإبلاغ عبر القنوات الرسمية والنصح اللطيف يحفظان المرافق.'},
+    {t:'أصوّر وأنشر ساخرة على مواقع التواصل',good:false,outcome:'انتشر المقطع لكن لم يُصلح شيء، وتضايق أهالي الأطفال.',explain:'السخرية لا تصلح شيئًا؛ القنوات الرسمية هي الطريق الصحيح.'}]},
+  school:{title:'مدرستي بيتي',desc:'اختاري مرفقًا مدرسيًا (دورة مياه، مختبر، مكتبة) وقدمي فكرة أو مبادرة للمحافظة عليه، ونفذيها مع زميلاتك.'},
+  home:{title:'جولة الحي',desc:'لاحظي مع أسرتك مرفقًا عامًا في الحي يحتاج صيانة، وأبلغوا عنه عبر القناة الرسمية.'},
+  parent:{activity:'تجولوا مع ابنتكم في الحي، وحددوا مرفقًا عامًا وناقشوا كيف نحافظ عليه.',dialogue:['لماذا نهتم بمكان لا نملكه؟','من يدفع تكلفة إصلاح الممتلكات العامة؟','ما المرفق الذي نحب أن نراه أجمل في حينا؟']},
+  item:'أحافظ على مرافق المدرسة والأماكن العامة وأنصح غيري بذلك',pitem:'تحرص ابنتي على نظافة الأماكن العامة والمحافظة عليها'},
+ {id:'belonging',name:'الانتماء والمواطنة',icon:'🌴',color:'#1e8449',badge:'ابنة الوطن',
+  story:{title:'سفيرة في الرحلة',scene:'community',text:'في رحلة عائلية خارج المملكة، سأل زائر أجنبي عن بلدك، ثم رأيتِ مجموعة من الشباب السعوديين يتصرفون بطريقة مزعجة في مكان عام.',
+   choices:[{t:'أتجاهل السؤال حتى لا أتحمل مسؤولية الصورة',good:false,outcome:'فاتتك فرصة لتعريفه ببلدك.',explain:'كل منا سفير لوطنه بكلامه وسلوكه.'},
+    {t:'أعرّفه بلطف بالمملكة ومعالمها، وأكون قدوة في سلوكي',good:true,outcome:'شكرك الزائر وقال إنه يتمنى زيارة المملكة.',explain:'الانتماء سلوك يومي يعكس صورة الوطن المشرقة.'},
+    {t:'أنتقد الشباب أمامه بصوت عالٍ',good:false,outcome:'شعر الزائر بالحرج، وزادت الصورة سوءًا.',explain:'معالجة الخطأ تكون بالحكمة لا بالتشهير.'}]},
+  school:{title:'وطني في مدرستي',desc:'شاركي في نشاط وطني بالمدرسة (إذاعة، معرض، بحث عن منجز وطني)، ودوّني ما تعلمتِه.'},
+  home:{title:'حكاية وطن',desc:'اسألي أحد كبار الأسرة عن ذكرى أو تغيّر شهده في الوطن، واكتبي الحكاية بأسلوبك.'},
+  parent:{activity:'احكوا لابنتكم قصة عن أجدادكم أو منطقتكم، وتحدثوا عن منجز وطني تفخرون به.',dialogue:['ما الذي يجعلنا نفخر بوطننا؟','كيف نخدم الوطن في حياتنا اليومية؟','ما المنجز الوطني الذي تحلمين أن تشاركي فيه؟']},
+  item:'أحافظ على صورة وطني المشرقة بسلوكي وكلامي',pitem:'تُظهر ابنتي اعتزازًا بالوطن ومحافظة على أنظمته'}
+ ],
+ survey:{scale:['أبدًا','نادرًا','أحيانًا','غالبًا','دائمًا']}
+};
+
+// خادم تجريبي محلي: نفس دوال قاعدة البيانات الفعلية تمامًا، لكن البيانات افتراضية ومحفوظة في هذا المتصفح فقط
+window.DEMO = (function(){
+ const KEY='qv_demo_v1';
+ let db=null;
+ const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+ const code=(n)=>{const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];return s;};
+ const now=()=>new Date().toISOString();
+ const err=(m)=>{throw new Error(m)};
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+ function load(){try{db=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){db=null} if(!db||!db.v) seed();}
+ function seed(){
+  const C=window.QV_DEFAULT; let seedN=7; const rnd=()=>{seedN=(seedN*16807)%2147483647;return (seedN-1)/2147483646;};
+  db={v:1,staff:[],classes:[],students:[],events:[],wall:[],content:null};
+  db.staff.push({id:'st1',user:'mudira',pw:'1234',name:'مديرة المدرسة (تجريبي)',role:'principal',token:null,active:true});
+  db.staff.push({id:'st2',user:'munassiqa',pw:'1234',name:'منسقة البرنامج (تجريبي)',role:'coordinator',token:null,active:true});
+  db.staff.push({id:'st3',user:'muallima',pw:'1234',name:'معلمة الفصل (تجريبي)',role:'teacher',token:null,active:true});
+  db.classes.push({id:'c1',name:'أول ثانوي ١',code:'QV101',target:30,teacher_id:'st3'});
+  db.classes.push({id:'c2',name:'ثاني ثانوي ٢',code:'QV202',target:28,teacher_id:'st2'});
+  const names=['نورة','ريم','لمى','جود','سارة','هيا','رهف','شهد','غلا','دانة','لين','ملاك','أروى','جنى','ديما','رزان','وعد','بشرى','تالا','يارا','مها','العنود','فجر','رغد','حلا','سديم'];
+  const T0=Date.now()-1000*3600*24*42;
+  const V=C.values.map(v=>v.id);
+  names.forEach((nm,i)=>{
+   const cid=i<14?'c1':'c2'; const s={id:'s'+i,class_id:cid,name:nm,pin:nm==='نورة'?'1111':String(1000+i),token:null,family:nm==='نورة'?'NOURA1':code(6),ppin:null,ptoken:null,created:new Date(T0+i*3600e3).toISOString()};
+   const engaged=nm==='نورة'?.9:rnd(); const parent=rnd()<.55||nm==='نورة'; if(parent) s.ppin=nm==='نورة'?'2222':'0000';
+   db.students.push(s);
+   const ev=(kind,value,data,dayOff,extra)=>db.events.push(Object.assign({id:rid(),sid:s.id,actor:kind.startsWith('p_')?'p':'s',kind,value:value||null,data:data||{},status:null,feedback:null,at:new Date(T0+dayOff*864e5+rnd()*5e7).toISOString()},extra||{}));
+   if(engaged<.1) return;
+   const pre={}; V.forEach(v=>pre[v]=1+Math.floor(rnd()*3)+ (rnd()<.3?1:0)); ev('pre',null,{answers:pre},1);
+   if(parent){const pp={};V.forEach(v=>pp[v]=1+Math.floor(rnd()*4));ev('p_pre',null,{answers:pp},2);}
+   const k=nm==='نورة'?3:Math.floor(engaged*7);
+   for(let j=0;j<k;j++){const vv=V[j],val=C.values[j];const ci=Math.floor(rnd()*3);
+    ev('story',vv,{choice:ci,good:!!val.story.choices[ci].good},3+j*5);
+    if(rnd()<.85||nm==='نورة') ev('reflect',vv,{learned:'تعلمت أن '+val.name+' تبدأ بخطوة صغيرة.',future:'سأطبقها مع زميلاتي وأسرتي.'},3+j*5);
+    if(rnd()<.75||nm==='نورة'){ev('ch_start',vv,{type:'school'},4+j*5);
+     const st=j<k-1?(rnd()<.85?'approved':'returned'):'pending';
+     ev('ch_submit',vv,{type:'school',steps:['اليوم الأول: بدأت التحدي','اليوم الثالث: لاحظت تغيرًا في تفاعل زميلاتي'],survey:{easy:3+Math.floor(rnd()*3),help:rnd()<.5,repeat:rnd()<.8},rating:3+Math.floor(rnd()*3),before:2+Math.floor(rnd()*2),after:3+Math.floor(rnd()*3)},6+j*5,{status:st,feedback:st==='approved'?'أحسنتِ، خطوات واضحة وأثر جميل.':st==='returned'?'أضيفي موقفًا محددًا يوضح ما فعلته.':null});}
+    if(rnd()<.6){ev('ch_submit',vv,{type:'home',steps:['نفذت المهمة مع أسرتي'],rating:4},7+j*5,{status:parent?'approved':'family'});
+     if(parent){ev('p_stamp',vv,{note:'شكرًا لكِ يا ابنتي، لاحظنا الفرق.'},8+j*5);ev('p_dialogue',vv,{done:[true,true,rnd()<.6]},8+j*5);}}
+   }
+   if(k>=4&&rnd()<.75){const po={};V.forEach(v=>po[v]=Math.min(5,pre[v]+(rnd()<.6?1:0)+(rnd()<.2?1:0)));ev('post',null,{answers:po},30);
+    if(parent){const pp={};V.forEach(v=>pp[v]=2+Math.floor(rnd()*4));ev('p_post',null,{answers:pp},31);}
+    if(rnd()<.6){const fo={};V.forEach(v=>fo[v]=Math.max(1,po[v]-(rnd()<.3?1:0)));ev('follow',null,{answers:fo},40);}}
+  });
+  const wl=['ساعدت زميلتي الجديدة على التعرف على المدرسة، فأصبحت صديقتي.','اتفقنا في البيت على جدول للمهام، وأصبح يوم الجمعة أهدأ.','أعدت محفظة وجدتها في الممر للإدارة، وشعرت براحة كبيرة.','ابنتي أصبحت تبادر بترتيب غرفتها دون تذكير — ولي أمر','كلمة شكر صغيرة لمعلمتي غيرت يومها ويومي.','رتبنا ركن القراءة مع زميلاتي وعلقنا لافتة تذكير.'];
+  wl.forEach((t,i)=>db.wall.push({id:'w'+i,role:i===3?'parent':'student',text:t,status:i<5?'approved':'pending',at:new Date(T0+(10+i*4)*864e5).toISOString()}));
+  db.wall.push({id:'w9',role:'student',text:'أريد أن أشارك قصتي عن التسامح مع أختي الصغيرة.',status:'pending',at:now()});
+  save();
+ }
+ const S=(t)=>db.students.find(s=>t&&s.token===t)||err('انتهت الجلسة، سجّلي الدخول من جديد');
+ const P=(t)=>db.students.find(s=>t&&s.ptoken===t)||err('انتهت جلسة ولي الأمر، سجّلي الدخول من جديد');
+ const ST=(t)=>{const u=db.staff.find(s=>t&&s.token===t&&s.active);return u||err('انتهت جلسة الموظفة، سجّلي الدخول من جديد');};
+ const isAdm=(u)=>u.role==='principal'||u.role==='coordinator';
+ const scope=(u)=>isAdm(u)?db.classes:db.classes.filter(c=>c.teacher_id===u.id);
+ const clsOf=(s)=>db.classes.find(c=>c.id===s.class_id)||{};
+ const strip=(e)=>{const d=Object.assign({},e.data);const has=!!d.evidence;delete d.evidence;return Object.assign({},e,{data:d,has_ev:has});};
+ const F={
+  qv_public_stats(){const ev=db.events;const done=new Set(ev.filter(e=>e.kind==='reflect').map(e=>e.sid+e.value));
+   return {students:db.students.length,parents:db.students.filter(s=>s.ppin).length,stations:done.size,stamps:ev.filter(e=>e.kind==='ch_submit'&&e.status==='approved'&&e.data.type==='school').length,families:ev.filter(e=>e.kind==='p_stamp').length,
+    wall:db.wall.filter(w=>w.status==='approved').slice(-12).reverse().map(w=>({text:w.text,role:w.role,at:w.at}))};},
+  qv_content_get(){return db.content;},
+  qv_s_join(a){const c=db.classes.find(c=>c.code===String(a.p_code||'').trim().toUpperCase())||err('رمز الفصل غير صحيح، تأكدي منه مع معلمتك');
+   const nm=String(a.p_name||'').trim().replace(/\s+/g,' ');if(nm.length<2)err('اكتبي اسمك');if(!/^\d{4}$/.test(a.p_pin||''))err('الرمز السري 4 أرقام');
+   let s=db.students.find(s=>s.class_id===c.id&&s.name===nm);
+   if(!s){s={id:rid(),class_id:c.id,name:nm,pin:a.p_pin,token:null,family:code(6),ppin:null,ptoken:null,created:now()};db.students.push(s);}
+   else if(!s.pin) s.pin=a.p_pin; else if(s.pin!==a.p_pin) err('الرمز السري غير صحيح. إن نسيتِه اطلبي من معلمتك إعادة تعيينه');
+   s.token=rid()+rid();save();return {token:s.token,name:s.name,cls:c.name};},
+  qv_s_state(a){const s=S(a.p_tok);return {me:{name:s.name,cls:clsOf(s).name,family:s.family,parent_linked:!!s.ppin},events:db.events.filter(e=>e.sid===s.id)};},
+  qv_s_log(a){const s=S(a.p_tok);const k=a.p_kind;if(!['pre','post','follow','story','reflect','ch_start','ch_step','ch_submit'].includes(k))err('نوع غير مسموح');
+   const d=a.p_data||{};if(d.evidence&&d.evidence.length>350000)err('الصورة كبيرة جدًا');
+   if(['pre','post','follow'].includes(k)&&db.events.some(e=>e.sid===s.id&&e.kind===k))err('سبق تسجيل هذا المقياس');
+   const e={id:rid(),sid:s.id,actor:'s',kind:k,value:a.p_value||null,data:d,status:k==='ch_submit'?(d.type==='home'?(db.events.some(x=>x.sid===s.id&&x.kind==='p_stamp'&&x.value===a.p_value)?'approved':'family'):'pending'):null,feedback:null,at:now()};
+   db.events.push(e);save();return e;},
+  qv_s_family_new(a){const s=S(a.p_tok);s.family=code(6);s.ppin=null;s.ptoken=null;save();return {family:s.family};},
+  qv_p_link(a){const s=db.students.find(s=>s.family===String(a.p_family||'').trim().toUpperCase())||err('رمز الأسرة غير صحيح');
+   if(!/^\d{4,6}$/.test(a.p_pin||''))err('الرمز السري من 4 إلى 6 أرقام');
+   if(!s.ppin) s.ppin=a.p_pin; else if(s.ppin!==a.p_pin) err('الرمز السري لولي الأمر غير صحيح. يمكن لابنتك إنشاء رمز أسرة جديد');
+   s.ptoken=rid()+rid();save();return {token:s.ptoken,child:s.name};},
+  qv_p_state(a){const s=P(a.p_tok);return {child:{name:s.name,cls:clsOf(s).name},events:db.events.filter(e=>e.sid===s.id).map(strip)};},
+  qv_p_log(a){const s=P(a.p_tok);const k=a.p_kind;if(!['p_stamp','p_dialogue','p_pre','p_post','p_suggest'].includes(k))err('نوع غير مسموح');
+   if(['p_pre','p_post'].includes(k)&&db.events.some(e=>e.sid===s.id&&e.kind===k))err('سبق تسجيل هذا المقياس');
+   const e={id:rid(),sid:s.id,actor:'p',kind:k,value:a.p_value||null,data:a.p_data||{},status:null,feedback:null,at:now()};db.events.push(e);
+   if(k==='p_stamp') db.events.forEach(x=>{if(x.sid===s.id&&x.kind==='ch_submit'&&x.value===a.p_value&&x.data.type==='home')x.status='approved';});
+   save();return e;},
+  qv_wall_post(a){let role='student';let s=db.students.find(s=>a.p_tok&&s.token===a.p_tok);if(!s){s=P(a.p_tok);role='parent';}
+   const t=String(a.p_text||'').trim();if(t.length<5||t.length>280)err('اكتبي من 5 إلى 280 حرفًا');
+   db.wall.push({id:rid(),role,text:t,status:'pending',at:now()});save();return {ok:true};},
+  qv_staff_login(a){const u=db.staff.find(s=>s.user===String(a.p_user||'').trim().toLowerCase()&&s.pw===a.p_pw&&s.active)||err('اسم المستخدم أو كلمة المرور غير صحيحة');
+   u.token=rid()+rid();save();return {token:u.token,name:u.name,role:u.role,user:u.user};},
+  qv_staff_dash(a){const u=ST(a.p_tok);const cl=scope(u);const ids=new Set(cl.map(c=>c.id));const st=db.students.filter(s=>ids.has(s.class_id));const sids=new Set(st.map(s=>s.id));
+   return {me:{name:u.name,role:u.role,user:u.user},classes:cl.map(c=>Object.assign({},c,{teacher:(db.staff.find(s=>s.id===c.teacher_id)||{}).name})),
+    students:st.map(s=>({id:s.id,class_id:s.class_id,name:s.name,created:s.created,parent_linked:!!s.ppin})),
+    events:db.events.filter(e=>sids.has(e.sid)).map(strip),
+    wall:isAdm(u)?db.wall.slice().reverse():[],staff:isAdm(u)?db.staff.map(s=>({id:s.id,user:s.user,name:s.name,role:s.role,active:s.active})):[]};},
+  qv_staff_event(a){const u=ST(a.p_tok);const e=db.events.find(e=>e.id===a.p_id)||err('غير موجود');const s=db.students.find(s=>s.id===e.sid);if(!scope(u).some(c=>c.id===s.class_id))err('لا صلاحية');return e;},
+  qv_staff_review(a){const u=ST(a.p_tok);const e=db.events.find(e=>e.id===a.p_id&&e.kind==='ch_submit')||err('غير موجود');const s=db.students.find(s=>s.id===e.sid);if(!scope(u).some(c=>c.id===s.class_id))err('لا صلاحية');
+   if(!['approved','returned'].includes(a.p_status))err('حالة غير صحيحة');e.status=a.p_status;e.feedback=String(a.p_feedback||'').slice(0,500);save();return {ok:true};},
+  qv_class_save(a){const u=ST(a.p_tok);const nm=String(a.p_name||'').trim();if(nm.length<2)err('اكتبي اسم الفصل');
+   const c={id:rid(),name:nm,code:'QV'+code(4),target:Math.max(1,parseInt(a.p_target)||30),teacher_id:u.id};db.classes.push(c);save();return c;},
+  qv_class_delete(a){const u=ST(a.p_tok);const c=scope(u).find(c=>c.id===a.p_id)||err('لا صلاحية');const sids=new Set(db.students.filter(s=>s.class_id===c.id).map(s=>s.id));
+   db.events=db.events.filter(e=>!sids.has(e.sid));db.students=db.students.filter(s=>s.class_id!==c.id);db.classes=db.classes.filter(x=>x!==c);save();return {ok:true};},
+  qv_student_reset(a){const u=ST(a.p_tok);const s=db.students.find(s=>s.id===a.p_sid)||err('غير موجودة');if(!scope(u).some(c=>c.id===s.class_id))err('لا صلاحية');s.pin=null;s.token=null;save();return {ok:true};},
+  qv_student_delete(a){const u=ST(a.p_tok);const s=db.students.find(s=>s.id===a.p_sid)||err('غير موجودة');if(!scope(u).some(c=>c.id===s.class_id))err('لا صلاحية');
+   db.events=db.events.filter(e=>e.sid!==s.id);db.students=db.students.filter(x=>x!==s);save();return {ok:true};},
+  qv_content_set(a){const u=ST(a.p_tok);if(!isAdm(u))err('تعديل المحتوى للمنسقة والمديرة فقط');db.content=a.p_content||null;save();return {ok:true};},
+  qv_wall_moderate(a){const u=ST(a.p_tok);if(!isAdm(u))err('لا صلاحية');const w=db.wall.find(w=>w.id===a.p_id)||err('غير موجود');
+   if(a.p_status==='deleted')db.wall=db.wall.filter(x=>x!==w);else if(['approved','rejected'].includes(a.p_status))w.status=a.p_status;else err('حالة غير صحيحة');save();return {ok:true};},
+  qv_staff_save(a){const u=ST(a.p_tok);if(!isAdm(u))err('لا صلاحية');const role=a.p_role;if(!['principal','coordinator','teacher'].includes(role))err('دور غير صحيح');
+const usr=String(a.p_user||'').trim().toLowerCase();if(!/^[a-z0-9._-]{3,30}$/.test(usr))err('اسم المستخدم: أحرف إنجليزية وأرقام (3 أحرف فأكثر)');
+   let s=db.staff.find(s=>s.user===usr);
+   if(!s){if(!a.p_pw||a.p_pw.length<6)err('كلمة المرور 6 أحرف فأكثر');s={id:rid(),user:usr,pw:a.p_pw,name:String(a.p_name||usr),role,token:null,active:true};db.staff.push(s);}
+   else{if(s.id===u.id&&a.p_active===false)err('لا يمكنك تعطيل حسابك');if(a.p_name)s.name=a.p_name;if(a.p_pw){if(a.p_pw.length<6)err('كلمة المرور 6 أحرف فأكثر');s.pw=a.p_pw;s.token=null;}if(typeof a.p_active==='boolean'){s.active=a.p_active;if(!s.active)s.token=null;}s.role=role;}
+   save();return {ok:true};},
+  qv_staff_password(a){const u=ST(a.p_tok);if(u.pw!==a.p_old)err('كلمة المرور الحالية غير صحيحة');if(!a.p_new||a.p_new.length<6)err('كلمة المرور الجديدة 6 أحرف فأكثر');u.pw=a.p_new;save();return {ok:true};}
+ };
+ return {call(fn,args){if(!db)load();if(!F[fn])throw new Error('دالة غير معروفة: '+fn);return JSON.parse(JSON.stringify(F[fn](args||{})));},reset(){localStorage.removeItem(KEY);db=null;load();}};
+})();
+
+// رحلة القيم | قيمي تصنع أثري — التطبيق
+const CFG={url:'https://jsugnacqhqrjxzuiudmg.supabase.co',key:'sb_publishable_zbbzJJZDXGzcxMiGt-2Agw_nmS5bPES'};
+const S={mode:null,liveErr:null,C:null,sess:null,sd:null,pd:null,dd:null,tab:{}};
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ar=(n)=>Number(n).toLocaleString('ar-SA');
+const fmtD=(d)=>{if(!d)return '';const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'short',year:'numeric'});};
+const pct=(a,b)=>b?Math.round(a*100/b):0;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),3200);}
+async function live(fn,args){const r=await fetch(CFG.url+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args||{})});
+ let j=null;try{j=await r.json()}catch(e){}if(!r.ok){const e=new Error((j&&(j.message||j.hint))||('HTTP '+r.status));e.status=r.status;throw e;}return j;}
+async function rpc(fn,args){if(S.mode==='demo')return DEMO.call(fn,args);const r=await live(fn,args);if(r&&typeof r==='object'&&!Array.isArray(r)&&r.error&&Object.keys(r).length===1)throw new Error(r.error);return r;}
+const sessKey=()=>'qv_sess_'+S.mode;
+function setSess(s){S.sess=s;LS.set(sessKey(),s);S.sd=S.pd=S.dd=null;}
+const V=()=>S.C.values;const VB=(id)=>V().find(v=>v.id===id);
+const isAdm=()=>S.sess&&S.sess.role==='staff'&&['principal','coordinator'].includes(S.sess.srole);
+const ROLE={principal:'مديرة المدرسة',coordinator:'منسقة البرنامج',teacher:'معلمة'};
+
+// ---------- اشتقاق التقدم ----------
+function prog(events){
+ const by={};V().forEach(v=>by[v.id]={story:null,lastStory:null,reflect:null,school:{start:null,steps:[],sub:null},home:{start:null,steps:[],sub:null},pstamp:null,pdlg:null});
+ const g={pre:null,post:null,follow:null,p_pre:null,p_post:null,sugg:[]};
+ [...events].sort((a,b)=>a.at<b.at?-1:1).forEach(e=>{
+  if(['pre','post','follow','p_pre','p_post'].includes(e.kind)){g[e.kind]=g[e.kind]||e;return;}
+  if(e.kind==='p_suggest'){g.sugg.push(e);return;}
+  const b=by[e.value];if(!b)return;const t=(e.data&&e.data.type)==='home'?'home':'school';
+  if(e.kind==='story'){b.story=b.story||e;b.lastStory=e;}else if(e.kind==='reflect')b.reflect=e;
+  else if(e.kind==='ch_start')b[t].start=b[t].start||e;else if(e.kind==='ch_step')b[t].steps.push(e);else if(e.kind==='ch_submit')b[t].sub=e;
+  else if(e.kind==='p_stamp')b.pstamp=e;else if(e.kind==='p_dialogue')b.pdlg=e;});
+ let prevDone=true;const st=V().map((v,i)=>{const b=by[v.id];const done=!!(b.story&&b.reflect);const s={v,b,i,unlocked:prevDone,visited:!!b.story,done,approved:!!(b.school.sub&&b.school.sub.status==='approved'),family:!!b.pstamp};s.complete=s.done&&s.approved;prevDone=done;return s;});
+ const n=(f)=>st.filter(f).length;
+ const badges=[...st.map(s=>({ic:s.v.icon,t:s.v.badge,d:'إكمال محطة '+s.v.name+' واعتماد تحديها المدرسي',on:s.complete})),
+  {ic:'🧭',t:'انطلاقة الرحلة',d:'إكمال المقياس القبلي',on:!!g.pre},{ic:'🏝️',t:'مستكشفة الجزر',d:'زيارة 5 جزر',on:n(s=>s.visited)>=5},
+  {ic:'✍️',t:'القلم المتأمل',d:'كتابة 5 تأملات',on:n(s=>s.b.reflect)>=5},{ic:'🏡',t:'شريكة الأسرة',d:'3 أختام أسرية',on:n(s=>s.family)>=3},
+  {ic:'🌟',t:'صانعة الأثر',d:'إكمال المقياس البعدي',on:!!g.post},{ic:'🌱',t:'الأثر المستدام',d:'إكمال متابعة الأسابيع الأربعة',on:!!g.follow}];
+ const plan=(S.C.weeks||[]).map(w=>w.v).filter(id=>VB(id));const need=plan.length?plan:V().slice(0,4).map(v=>v.id);
+ return {by,g,st,badges,nDone:n(s=>s.done),nComplete:n(s=>s.complete),nFamily:n(s=>s.family),need,certOK:need.every(id=>{const s=st.find(x=>x.v.id===id);return s&&s.complete;})&&!!g.post,postOK:n(s=>s.done)>=Math.min(need.length,V().length)};
+}
+function weekNow(){const t=new Date().toISOString().slice(0,10);return (S.C.weeks||[]).find(w=>w.start&&w.end&&w.start<=t&&t<=w.end&&VB(w.v));}
+
+// ---------- رسومات أصلية ----------
+const LOGO='<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#c9a227"/><circle cx="20" cy="20" r="14.5" fill="#0f5c45"/><path d="M20 8c-5 6-5 11 0 15 5-4 5-9 0-15z" fill="#e8c766"/><path d="M10 27c4-2 8-2 10 0 2-2 6-2 10 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 31c3-1.4 5.5-1.4 8 0 2.5-1.4 5-1.4 8 0" stroke="#9fd8c0" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+function girl(x,y,sc,col,face){return `<g transform="translate(${x} ${y}) scale(${sc})"><path d="M-22 70c0-34 10-50 22-50s22 16 22 50z" fill="${col}"/><path d="M-16 4a16 18 0 0 1 32 0v14c0 8-7 14-16 14S-16 26-16 18z" fill="#2b2b3a"/><ellipse cx="0" cy="8" rx="10.5" ry="12" fill="#f3d2b5"/>${face==='sad'?'<path d="M-4 14q4-3 8 0" stroke="#7a4b35" stroke-width="1.6" fill="none"/>':'<path d="M-4 12q4 4 8 0" stroke="#7a4b35" stroke-width="1.6" fill="none"/>'}<circle cx="-4" cy="5" r="1.4" fill="#3a2a22"/><circle cx="4" cy="5" r="1.4" fill="#3a2a22"/></g>`;}
+function scene(kind,color){const bg={class:['#e9f4ef','#cfe7dc'],school:['#eef6f2','#d5ebe1'],home:['#fbf4e4','#f1e2bd'],community:['#e6f3fb','#cde6f3']}[kind]||['#eef6f2','#d5ebe1'];
+ let mid='';if(kind==='class')mid='<rect x="60" y="30" width="200" height="90" rx="6" fill="#20543f"/><path d="M80 60h70M80 80h120M80 100h90" stroke="#bfe3d3" stroke-width="4" stroke-linecap="round"/><rect x="300" y="150" width="140" height="12" rx="4" fill="#b98b55"/>';
+ else if(kind==='school')mid='<rect x="40" y="40" width="420" height="110" fill="#fff" stroke="#bcd8cb"/><rect x="200" y="80" width="60" height="70" fill="#7cc3a3"/><path d="M40 40l210-30 210 30" fill="#e8c766"/>'+[70,120,300,350,400].map(x=>`<rect x="${x}" y="65" width="32" height="28" rx="3" fill="#cdeee0"/>`).join('');
+ else if(kind==='home')mid='<rect x="60" y="40" width="380" height="120" rx="10" fill="#fff8e8" stroke="#ead7a8"/><rect x="90" y="70" width="70" height="55" rx="6" fill="#bfe0f0"/><rect x="330" y="80" width="70" height="80" rx="4" fill="#d6a868"/><path d="M200 140h110v20H200z" fill="#c9a227" opacity=".6"/>';
+ else mid='<circle cx="420" cy="45" r="22" fill="#ffd56a"/><path d="M0 150q120-40 250 0t250 0v40H0z" fill="#9fd8b5"/><rect x="80" y="70" width="10" height="70" fill="#8a6a3b"/><circle cx="85" cy="62" r="26" fill="#3fae79"/><rect x="380" y="90" width="8" height="55" fill="#8a6a3b"/><circle cx="384" cy="84" r="20" fill="#3fae79"/>';
+ return `<svg viewBox="0 0 500 200" role="img" aria-label="رسم توضيحي للقصة"><defs><linearGradient id="sg${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="500" height="200" fill="url(#sg${kind})"/>${mid}<rect y="185" width="500" height="15" fill="${color}" opacity=".25"/>${girl(200,105,1,color,'ok')}${girl(290,110,.95,'#6c7a89','sad')}</svg>`;}
+const POS=[[455,95],[160,175],[430,285],[150,385],[445,485],[160,585],[440,690],[160,790],[440,885],[230,975]];
+function mapSVG(pg){const n=V().length;const pts=V().map((v,i)=>POS[i]||[i%2?160:440,95+i*100]);const H=Math.max(1040,pts[pts.length-1][1]+80);
+ let path='M'+pts[0][0]+' '+pts[0][1];for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];path+=` C${a[0]} ${(a[1]+b[1])/2} ${b[0]} ${(a[1]+b[1])/2} ${b[0]} ${b[1]}`;}
+ const cur=pg?pg.st.findIndex(s=>s.unlocked&&!s.done):-1;
+ let g=`<svg viewBox="0 0 600 ${H}" role="img" aria-label="خريطة جزر القيم"><defs><radialGradient id="sand"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#e9cf8e"/></radialGradient><pattern id="wv" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15q15-8 30 0t30 0" stroke="#ffffff66" fill="none" stroke-width="2"/></pattern></defs><rect width="600" height="${H}" fill="url(#wv)"/>`;
+ g+=`<path d="${path}" stroke="#0f5c45" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none" opacity=".55"/>`;
+ g+=`<g transform="translate(520 ${H-60})"><circle r="34" fill="#ffffffcc" stroke="#0f5c45"/><path d="M0-26l6 20-6-4-6 4z" fill="#b23a3a"/><path d="M0 26l6-20-6 4-6-4z" fill="#0f5c45"/><text y="-30" text-anchor="middle" font-size="11" fill="#0f5c45" font-weight="700" dy="-6">ش</text></g>`;
+ V().forEach((v,i)=>{const [x,y]=pts[i];const s=pg?pg.st[i]:{unlocked:true,done:false,complete:false,family:false};const lk=!s.unlocked;
+  g+=`<g class="isl ${lk?'locked':''}" data-i="${i}" onclick="A.island(${i})" tabindex="0" role="button" aria-label="${esc(v.name)}${lk?' (مقفلة)':''}" onkeydown="if(event.key==='Enter')A.island(${i})">`;
+  if(i===cur)g+=`<ellipse cx="${x}" cy="${y+8}" rx="92" ry="44" fill="none" stroke="#c9a227" stroke-width="3" stroke-dasharray="8 6"><animate attributeName="stroke-dashoffset" from="0" to="28" dur="1.4s" repeatCount="indefinite"/></ellipse>`;
+  g+=`<ellipse cx="${x}" cy="${y+18}" rx="84" ry="30" fill="#ffffff55"/><ellipse cx="${x}" cy="${y+10}" rx="76" ry="34" fill="url(#sand)"/><path d="M${x-58} ${y+6}q20-34 58-30 38-4 58 30q-58 18-116 0z" fill="${v.color}"/>`;
+  g+=`<path d="M${x+40} ${y-6}q2-26 6-34" stroke="#7a5a2e" stroke-width="4" fill="none"/><path d="M${x+46} ${y-40}q-18-6-26 6M${x+46} ${y-40}q16-10 26 2M${x+46} ${y-40}q-4 16-14 18M${x+46} ${y-40}q10 8 12 20" stroke="#2f8f5b" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  g+=`<circle cx="${x-8}" cy="${y-6}" r="22" fill="#fff" stroke="${s.complete?'#c9a227':'#ffffff'}" stroke-width="3"/><text x="${x-8}" y="${y+2}" text-anchor="middle" font-size="22">${lk?'🔒':v.icon}</text>`;
+  g+=`<rect x="${x-70}" y="${y+30}" width="140" height="28" rx="14" fill="#fff" stroke="${v.color}" stroke-width="1.5"/><text x="${x}" y="${y+49}" text-anchor="middle" font-size="${v.name.length>16?11:14}" fill="#0b3d2e">${i+1}. ${esc(v.name)}</text>`;
+  if(s.done)g+=`<g transform="translate(${x-62} ${y-32})"><circle r="15" fill="${s.complete?'#c9a227':'#2e9d6b'}" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" fill="#fff">✓</text></g>`;
+  if(s.family)g+=`<g transform="translate(${x+66} ${y+18})"><circle r="13" fill="#fff" stroke="#c9a227" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13">🏡</text></g>`;
+  if(i===cur)g+=`<g transform="translate(${x+8} ${y-62})"><path d="M-18 8h36l-6 10h-24z" fill="#8a5a2b"/><path d="M0 8V-18l14 16z" fill="#fff" stroke="#c9a227"/><animateTransform attributeName="transform" type="translate" values="${x+8} ${y-62};${x+8} ${y-66};${x+8} ${y-62}" dur="2s" repeatCount="indefinite"/></g>`;
+  g+='</g>';});
+ return g+'</svg>';}
+function barsSVG(rows,series){// rows:[{label, vals:[..]}], series:[{name,color}]
+ const W=660,rh=34,H=rows.length*rh+30,L=200;let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="مخطط المقارنة" style="direction:ltr">`;
+ for(let k=1;k<=5;k++){const x=W-L-(k/5)*(W-L-20);s+=`<line x1="${x}" x2="${x}" y1="0" y2="${H-24}" stroke="#e3ece8"/><text x="${x}" y="${H-8}" font-size="11" text-anchor="middle" fill="#5d6e67">${k}</text>`;}
+ rows.forEach((r,i)=>{const y=i*rh+4;s+=`<text x="${W-6}" y="${y+18}" font-size="12.5" fill="#1d2b26" text-anchor="end">${esc(r.label)}</text>`;
+  const bh=(rh-8)/series.length;series.forEach((se,j)=>{const v=r.vals[j];if(v==null)return;const w=(v/5)*(W-L-20);s+=`<rect x="${W-L-w}" y="${y+j*bh}" width="${w}" height="${bh-2}" rx="3" fill="${se.color}"><title>${esc(se.name)}: ${v.toFixed(2)}</title></rect><text x="${W-L-w-4}" y="${y+j*bh+bh-4}" font-size="10" text-anchor="end" fill="#5d6e67">${v.toFixed(1)}</text>`;});});
+ return s+'</svg><div class="chart-legend">'+series.map(se=>`<span><i style="background:${se.color}"></i>${esc(se.name)}</span>`).join('')+'</div>';}
+
+// ---------- الهيكل ----------
+function shell(){const s=S.sess;let nav=`<a href="#home">الرئيسية</a><a href="#stories">قصص من واقعنا</a><a href="#wall">أثر جميل</a>`;
+ if(!s)nav+=`<a href="#login/student">دخول</a>`;
+ else{if(s.role==='student')nav+=`<a href="#map">خريطتي</a><a href="#passport">جوازي</a><a href="#portfolio">دفتر رحلتي</a>`;
+  if(s.role==='parent')nav+=`<a href="#parent">شريكتي في القيم</a>`;if(s.role==='staff')nav+=`<a href="#staff">لوحة الإدارة</a>`;
+  nav+=`<button onclick="A.logout()" title="خروج">خروج (${esc(s.name)})</button>`;}
+ $('#nav').innerHTML=nav;
+ $('#demobar').innerHTML=S.mode==='demo'?`<div class="demo-bar"><b>وضع العرض التجريبي:</b> جميع البيانات افتراضية للتجربة فقط، وتُحفظ في هذا المتصفح. ${S.liveErr?'<span>(قاعدة البيانات الفعلية غير مفعّلة بعد)</span>':''} <button onclick="A.demoInfo()">حسابات التجربة</button><button onclick="A.demoReset()">إعادة البيانات</button>${S.liveOK?'<button onclick="A.goLive()">الوضع الفعلي</button>':''}</div>`:'';}
+function view(h){$('#app').innerHTML=h;window.scrollTo(0,0);}
+function need(role){if(!S.sess||S.sess.role!==role){location.hash='#login/'+role;return false;}return true;}
+
+// ---------- الصفحات العامة ----------
+async function pHome(){const m=S.C.meta;let st={students:0,parents:0,stations:0,stamps:0,families:0,wall:[]};try{st=await rpc('qv_public_stats')}catch(e){}
+ view(`<section class="hero"><svg class="deco" viewBox="0 0 40 40">${LOGO.replace(/<\/?svg[^>]*>/g,'')}</svg>
+  <div class="small" style="opacity:.85">${esc(m.school)}</div><h1>${esc(m.title)} <span>| ${esc(m.slogan)}</span></h1><div class="tag">${esc(m.tag)}</div>
+  <div class="welcome">✨ ${esc(m.welcome)}</div>
+  <div class="acts"><a class="btn gold" href="#${S.sess&&S.sess.role==='student'?'map':'login/student'}">🧭 ابدئي رحلة القيم</a><a class="btn ghost" href="#${S.sess&&S.sess.role==='parent'?'parent':'login/parent'}">🏡 مشاركة ولي الأمر</a><a class="btn ghost" href="#stories">📖 قصص من واقعنا</a><a class="btn ghost" href="#passport">🏅 لوحة إنجازاتي</a><a class="btn ghost" href="#impact">🌱 أثر مبادرتنا</a></div></section>
+  <div class="grid g4" style="margin-top:14px">${[['طالبة مشاركة',st.students],['ولي أمر مرتبط',st.parents],['محطة مكتملة',st.stations],['ختم مدرسي معتمد',st.stamps],['ختم أسري',st.families]].map(x=>`<div class="stat"><b>${ar(x[1]||0)}</b><span>${x[0]}</span></div>`).join('')}</div>
+  <p class="small muted center">الأرقام تُحسب مباشرة من ${S.mode==='demo'?'البيانات التجريبية':'قاعدة البيانات'}، ولا تتضمن أي أرقام مُدخلة يدويًا.</p>
+  <div class="grid g2" style="margin-top:8px"><div class="card"><h2>ما رحلة القيم؟</h2><p>رحلة بين <b>${V().length} جزر</b>، في كل جزيرة قيمة نعيشها: نقرأ قصة من واقعنا ونختار التصرف، ونفهم أثر كل خيار، ثم نطبق القيمة في <b>تحدٍّ مدرسي</b> و<b>تحدٍّ منزلي</b> مع الأسرة، ونكتب ما تعلمناه.</p>
+   <p>مع كل محطة يُختم <b>جواز القيم</b>، ويضيف ولي الأمر <b>ختم الأسرة</b> بعد النشاط المنزلي. وفي البداية والنهاية مقياس قصير يوضح الفرق «قبل الرحلة وبعدها».</p></div>
+   <div class="card"><h2>الرسائل الأسبوعية</h2>${(S.C.messages||[]).map(t=>`<p>🌿 ${esc(t)}</p>`).join('')}${weekNow()?`<p class="pill gold">قيمة هذا الأسبوع: ${esc(VB(weekNow().v).name)}</p>`:''}</div></div>
+  <div class="card" style="margin-top:14px"><h2>خريطة الرحلة</h2><div class="map-wrap" style="max-width:520px;margin:auto">${mapSVG(null)}</div></div>`);}
+async function pImpact(){let st={};try{st=await rpc('qv_public_stats')}catch(e){}
+ view(`<h1>أثر مبادرتنا</h1><p class="muted">نقيس الأثر على أربعة مستويات منفصلة، ولا نعدّ عدد النقرات أو الشارات دليلًا وحده على تغيّر السلوك.</p>
+ <div class="grid g2">${[['d1','الوصول والمشاركة','كم طالبة وأسرة وصلت إليها المبادرة وشاركت فعليًا.',`${ar(st.students||0)} طالبة، ${ar(st.parents||0)} ولي أمر مرتبط`],['d2','التعلم والفهم','اختيارات القصص والتأملات المكتوبة: هل فهمت الطالبة القيمة؟',`${ar(st.stations||0)} محطة مكتملة بقصة وتأمل`],['d3','تطبيق السلوك','تحديات منفذة بخطوات موثقة، يعتمدها المعلمة أو يختمها ولي الأمر.',`${ar(st.stamps||0)} تحدٍّ مدرسي معتمد، ${ar(st.families||0)} ختم أسري`],['d4','الاستدامة','هل استمر السلوك؟ مقياس متابعة بعد 4 أسابيع من نهاية الرحلة.','تُعرض النتائج في التقرير الختامي']].map(d=>`<div class="card dim ${d[0]}"><h3>${d[1]}</h3><p>${d[2]}</p><b class="kufi" style="color:var(--g8)">${d[3]}</b></div>`).join('')}</div>
+ <div class="note" style="margin-top:14px">المقاييس القبلية والبعدية ذاتية التقرير؛ تعطي مؤشرًا على التغير ولا تثبت وحدها أن المبادرة هي السبب. لذلك تُقرأ مع ملاحظات المعلمات وأولياء الأمور والشواهد المعتمدة.</div>
+ <h2 style="margin-top:20px">من جدار «أثر جميل»</h2><div class="grid g2">${(st.wall||[]).slice(0,6).map(w=>`<div class="wall-post">${esc(w.text)}<div class="small muted">${w.role==='parent'?'ولي أمر':'طالبة'} · ${fmtD(w.at)}</div></div>`).join('')||'<p class="muted">لا توجد مشاركات معتمدة بعد.</p>'}</div>`);}
+async function pWall(){let st={wall:[]};try{st=await rpc('qv_public_stats')}catch(e){}const can=S.sess&&['student','parent'].includes(S.sess.role);
+ view(`<h1>جدار «أثر جميل»</h1><p class="muted">قصص أثر قصيرة تُنشر بلا أسماء بعد مراجعة المنسقة. لا تكتبي أسماء أو أرقامًا أو تفاصيل تكشف هوية أحد.</p>
+ ${can?`<div class="card"><label for="wt">شاركي أثرًا جميلًا</label><textarea id="wt" maxlength="280" placeholder="مثال: بادرت بمساعدة زميلتي في…"></textarea><div class="row"><button class="btn" onclick="A.wallPost()">إرسال للمراجعة</button><span id="we" class="err"></span></div></div>`:`<div class="lock-note">للمشاركة في الجدار، سجّلي الدخول كطالبة أو ولي أمر.</div>`}
+ <div class="grid g2" style="margin-top:14px">${(st.wall||[]).map(w=>`<div class="wall-post">${esc(w.text)}<div class="small muted">${w.role==='parent'?'ولي أمر':'طالبة'} · ${fmtD(w.at)}</div></div>`).join('')||'<p class="muted">لا توجد مشاركات معتمدة بعد.</p>'}</div>`);}
+function pStories(){view(`<h1>قصص من واقعنا</h1><p class="muted">مواقف يومية قصيرة؛ اختاري كيف تتصرفين، وشاهدي أثر اختيارك. ${S.sess&&S.sess.role==='student'?'':'(لن يُحفظ التقدم إلا بعد تسجيل دخول الطالبة)'}</p>
+ <div class="grid g3">${V().map(v=>`<a class="card" style="text-decoration:none;color:inherit;border-top:5px solid ${v.color}" href="#story/${v.id}"><div style="font-size:30px">${v.icon}</div><h3>${esc(v.story.title)}</h3><span class="pill">${esc(v.name)}</span></a>`).join('')}</div>`);}
+function pStoryPublic(id){const v=VB(id);if(!v)return pStories();view(`<a href="#stories" class="small">→ كل القصص</a><div class="card" style="margin-top:8px">${storyBlock(v,null,false)}</div>`);}
+
+// ---------- الدخول ----------
+function pLogin(role){const t={student:'دخول الطالبة',parent:'دخول ولي الأمر — شريكتي في القيم',staff:'دخول الإدارة والمعلمات'}[role]||'دخول';
+ const tabs=`<div class="tabs">${[['student','طالبة'],['parent','ولي أمر'],['staff','إدارة / معلمة']].map(r=>`<button class="${r[0]===role?'on':''}" onclick="location.hash='#login/${r[0]}'">${r[1]}</button>`).join('')}</div>`;
+ let f='';if(role==='student')f=`<label>رمز الفصل</label><input id="lc" autocomplete="off" placeholder="من معلمتك، مثل QV101" style="direction:ltr;text-align:right"><label>اسمك (الاسم الأول واسم الأب)</label><input id="ln" autocomplete="name"><label>رمز سري من 4 أرقام</label><input id="lp" inputmode="numeric" maxlength="4" type="password"><p class="small muted">أول مرة: اختاري رمزًا تحفظينه. بعدها: ادخلي بالرمز نفسه.</p>`;
+ else if(role==='parent')f=`<label>رمز الأسرة</label><input id="lf" autocomplete="off" placeholder="تجدينه في صفحة جواز ابنتك" style="direction:ltr;text-align:right"><label>رمز سري لولي الأمر (4–6 أرقام)</label><input id="lp" inputmode="numeric" maxlength="6" type="password"><p class="small muted">أول دخول: تختارين رمزك السري. يرتبط حسابك بابنتك فقط، ويمكنها إلغاء الربط بإنشاء رمز أسرة جديد.</p>`;
+ else f=`<label>اسم المستخدم</label><input id="lu" autocomplete="username" style="direction:ltr;text-align:right"><label>كلمة المرور</label><input id="lp" type="password" autocomplete="current-password">`;
+ view(`<div class="card" style="max-width:480px;margin:auto"><h1>${t}</h1>${tabs}${f}<div class="row" style="margin-top:12px"><button class="btn" id="lb" onclick="A.login('${role}')">دخول</button><span id="le" class="err"></span></div></div>`);
+ setTimeout(()=>{const i=document.querySelector('#app input');i&&i.focus();document.querySelectorAll('#app input').forEach(x=>x.addEventListener('keydown',e=>{if(e.key==='Enter')A.login(role)}));},50);}
+
+// ---------- الطالبة ----------
+async function loadS(force){if(!S.sd||force)S.sd=await rpc('qv_s_state',{p_tok:S.sess.token});S.sp=prog(S.sd.events);return S.sp;}
+async function pMap(){if(!need('student'))return;const pg=await loadS();if(!pg.g.pre)return pSurvey('pre');
+ const w=weekNow();const total=V().length;
+ view(`<div class="row"><div><h1 style="margin:0">مرحبًا ${esc(S.sd.me.name)} 👋</h1><div class="muted small">${esc(S.sd.me.cls||'')}</div></div><span class="sp"></span><a class="btn gold sm" href="#passport">🛂 جواز القيم</a><a class="btn ghost sm" href="#portfolio">📓 دفتر رحلتي</a></div>
+ <div class="card" style="margin:12px 0"><div class="row"><b>تقدمك في الرحلة</b><span class="sp"></span><span class="pill">${ar(pg.nDone)} / ${ar(total)} محطة</span><span class="pill gold">${ar(pg.nComplete)} ختم مدرسي</span><span class="pill gold">${ar(pg.nFamily)} ختم أسري</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct(pg.nDone,total)}%"></i></div>
+ ${w?`<p class="small" style="margin:8px 0 0">📅 قيمة هذا الأسبوع: <b>${esc(VB(w.v).name)}</b> (${fmtD(w.start)} – ${fmtD(w.end)})</p>`:''}
+ ${pg.postOK&&!pg.g.post?`<div class="note" style="margin-top:10px">أكملتِ محطات البرنامج 🎉 <a href="#survey/post">أجيبي عن المقياس البعدي</a> لتري الفرق «قبل الرحلة وبعدها».</div>`:''}
+ ${pg.g.post&&!pg.g.follow?followNote(pg):''}</div>
+ <div class="map-wrap">${mapSVG(pg)}</div><p class="small muted center">تُفتح الجزيرة التالية بعد إكمال قصة الجزيرة الحالية وتأملها. ✓ أخضر: مكتملة · ✓ ذهبي: تحديها المدرسي معتمد · 🏡: ختم الأسرة</p>`);}
+function followNote(pg){const d=new Date(pg.g.post.at);const due=new Date(d.getTime()+28*864e5);const open=S.mode==='demo'||new Date()>=due;
+ return `<div class="note" style="margin-top:10px">🌱 متابعة الأثر بعد 4 أسابيع: ${open?`<a href="#survey/follow">أجيبي الآن</a>${S.mode==='demo'&&new Date()<due?' (مفتوحة مبكرًا في الوضع التجريبي فقط)':''}`:`تُفتح في ${fmtD(due)}`}</div>`;}
+function storyBlock(v,b,save){const st=v.story;const ch=b&&b.lastStory?b.lastStory.data.choice:null;
+ return `<div class="story-scene">${scene(st.scene,v.color)}</div><h2>${esc(st.title)}</h2><p style="font-size:17px">${esc(st.text)}</p><h3>ماذا ستفعلين؟</h3><div id="choices">${st.choices.map((c,i)=>`<button class="choice ${ch===i?(c.good?'good':'bad'):''}" onclick="A.choose('${v.id}',${i},${save?1:0})">${['أ','ب','ج','د'][i]}) ${esc(c.t)}</button>`).join('')}</div><div id="outc">${ch!=null?outcome(st.choices[ch]):''}</div>`;}
+function outcome(c){return `<div class="outcome ${c.good?'':'bad'}"><b>${c.good?'🌟 اختيار يصنع أثرًا جميلًا':'🤔 لنفكر معًا'}</b><p style="margin:.3em 0"><b>النتيجة:</b> ${esc(c.outcome)}</p><p style="margin:.3em 0"><b>لماذا؟</b> ${esc(c.explain)}</p>${c.good?'':'<p class="small muted" style="margin:0">جرّبي خيارًا آخر وشاهدي الفرق.</p>'}</div>`;}
+async function pStation(id,tab){if(!need('student'))return;const pg=await loadS();const s=pg.st.find(x=>x.v.id===id);if(!s)return pMap();if(!s.unlocked){toast('هذه الجزيرة مقفلة؛ أكملي الجزيرة السابقة أولًا');location.hash='#map';return;}
+ const v=s.v,b=s.b;tab=tab||'story';
+ const T=[['story','📖 القصة'],['school','🏫 التحدي المدرسي'],['home','🏡 التحدي المنزلي'],['reflect','✍️ التأمل']];
+ let body='';
+ if(tab==='story')body=storyBlock(v,b,true)+(b.story?`<div class="row" style="margin-top:12px"><a class="btn" href="#station/${id}/reflect">التالي: التأمل ←</a></div>`:'');
+ else if(tab==='reflect')body=b.story?`<h2>ماذا تعلمت؟ وكيف سأتصرف مستقبلًا؟</h2><label for="rl">ماذا تعلمتِ من قصة «${esc(v.story.title)}»؟</label><textarea id="rl" maxlength="600">${esc(b.reflect?b.reflect.data.learned:'')}</textarea><label for="rf">كيف ستتصرفين في موقف مشابه مستقبلًا؟</label><textarea id="rf" maxlength="600">${esc(b.reflect?b.reflect.data.future:'')}</textarea><div class="row"><button class="btn" onclick="A.reflect('${id}')">${b.reflect?'تحديث التأمل':'حفظ التأمل وختم المحطة'}</button><span id="re" class="err"></span></div>${b.reflect?'<p class="ok">✓ محطة مكتملة، وفُتحت الجزيرة التالية</p>':''}`:`<div class="lock-note">اقرئي القصة واختاري تصرفك أولًا.</div>`;
+ else body=challenge(v,b,tab);
+ view(`<a href="#map" class="small">→ الخريطة</a><div class="row" style="margin-top:6px"><span style="font-size:40px">${v.icon}</span><div><h1 style="margin:0">جزيرة ${esc(v.name)}</h1><span class="pill gold">شارة المحطة: ${esc(v.badge)}</span></div></div>
+ <div class="tabs">${T.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="location.hash='#station/${id}/${t[0]}'">${t[1]}</button>`).join('')}</div><div class="card">${body}</div>`);}
+function chDates(v,c){const w=(S.C.weeks||[]).find(w=>w.v===v.id&&w.start&&w.end);if(w)return [w.start,w.end];if(c.start){const d=new Date(c.start.at);return [c.start.at,new Date(d.getTime()+7*864e5).toISOString()];}return null;}
+function challenge(v,b,t){const c=b[t],info=v[t];const d=chDates(v,c);const sub=c.sub;const lockedSub=sub&&(sub.status==='approved'||sub.status==='pending'||(t==='home'&&sub.status==='family'));
+ const stTxt=!sub?'':sub.status==='approved'?`<span class="pill">✓ ${t==='home'?'مختوم من الأسرة':'معتمد من المعلمة'}</span>`:sub.status==='pending'?'<span class="pill gold">بانتظار مراجعة المعلمة</span>':sub.status==='family'?'<span class="pill gold">بانتظار ختم الأسرة</span>':'<span class="pill red">أعادته المعلمة للتحسين</span>';
+ let h=`<h2>${t==='home'?'🏡':'🏫'} ${esc(info.title)}</h2><p style="font-size:16.5px">${esc(info.desc)}</p>${d?`<p class="small">📅 من <b>${fmtD(d[0])}</b> إلى <b>${fmtD(d[1])}</b></p>`:''}`;
+ if(t==='home')h+=`<div class="note">نشاط ولي الأمر: ${esc(v.parent.activity)}<br>بعد التنفيذ يضيف ولي الأمر «ختم الأسرة» من بوابته.</div>`;
+ if(!c.start)return h+`<button class="btn gold" style="margin-top:10px" onclick="A.chStart('${v.id}','${t}')">🚩 بدأتُ التحدي</button>`;
+ h+=`<p class="small muted">بدأتِ في ${fmtD(c.start.at)} ${stTxt}</p>`;
+ if(sub&&sub.feedback)h+=`<div class="outcome"><b>ملاحظة المعلمة:</b> ${esc(sub.feedback)}</div>`;
+ h+=`<h3>سجل الخطوات</h3><ol class="step-list">${c.steps.map(s=>`<li>${esc(s.data.text)} <span class="small muted">(${fmtD(s.at)})</span></li>`).join('')||'<li class="muted">لم تُسجَّل خطوات بعد</li>'}</ol>`;
+ if(lockedSub)return h+(sub.status==='approved'?`<p class="ok">🎉 ${t==='school'?'حصلتِ على ختم المحطة المدرسي':'حصلتِ على ختم الأسرة'}</p>`:'');
+ h+=`<div class="row"><input id="stp" maxlength="200" placeholder="ماذا فعلتِ اليوم؟" style="flex:1;min-width:200px"><button class="btn sm" onclick="A.chStep('${v.id}','${t}')">+ إضافة خطوة</button></div>`;
+ h+=`<h3 style="margin-top:16px">تسليم التحدي</h3><label>شاهد اختياري (صورة لعمل أو مكان — <b>بدون وجوه أو أسماء</b>)</label><input type="file" id="evf" accept="image/*"><div id="evp" class="small muted"></div>
+ <div class="q"><b>هل كان التحدي سهلًا؟</b>${scaleHTML('sv_easy',['صعب جدًا','صعب','متوسط','سهل','سهل جدًا'])}</div>
+ <div class="q"><b>هل شاركك أحد في التنفيذ؟</b><div class="scale"><label><input type="radio" name="sv_help" value="1">نعم</label><label><input type="radio" name="sv_help" value="0">لا</label></div></div>
+ <div class="q"><b>هل ستكررين هذا السلوك بعد انتهاء التحدي؟</b><div class="scale"><label><input type="radio" name="sv_rep" value="1">نعم</label><label><input type="radio" name="sv_rep" value="0">لست متأكدة</label></div></div>
+ <div class="q"><b>أداة الأثر:</b> كم كنتِ تطبقين قيمة «${esc(v.name)}» <u>قبل</u> التحدي؟${scaleHTML('sv_bef',S.C.survey.scale)}<b>والآن <u>بعده</u>؟</b>${scaleHTML('sv_aft',S.C.survey.scale)}<p class="small muted">تقدير ذاتي يساعدك على ملاحظة التغيّر.</p></div>
+ <div class="q"><b>تقييمك الذاتي لأدائك</b><div class="stars" id="stars">${[1,2,3,4,5].map(i=>`<button onclick="A.star(${i})" aria-label="${i}">★</button>`).join('')}</div></div>
+ <div class="row"><button class="btn gold" onclick="A.chSubmit('${v.id}','${t}')">${sub?'إعادة التسليم':'تسليم التحدي'}</button><span id="ce" class="err"></span></div>`;
+ setTimeout(()=>{const f=$('#evf');f&&f.addEventListener('change',A.evPick);},30);return h;}
+function scaleHTML(n,opts,val){return `<div class="scale">${opts.map((o,i)=>`<label><input type="radio" name="${n}" value="${i+1}" ${val===i+1?'checked':''}>${esc(o)}</label>`).join('')}</div>`;}
+function pSurvey(kind){const role=kind.startsWith('p_')?'parent':'student';if(!need(role))return;
+ const tt={pre:'مقياس قبل الرحلة',post:'مقياس بعد الرحلة',follow:'متابعة الأثر بعد 4 أسابيع',p_pre:'ملاحظة ولي الأمر قبل الرحلة',p_post:'ملاحظة ولي الأمر بعد الرحلة'}[kind];
+ const intro=kind==='pre'?'قبل أن تبدئي الرحلة، أجيبي بصدق: لا توجد إجابة صحيحة أو خاطئة، والإجابات لا تؤثر في درجاتك.':role==='parent'?'كم مرة تلاحظين هذه السلوكيات لدى ابنتك؟':'أجيبي عن العبارات نفسها مرة أخرى لنرى الفرق.';
+ view(`<div class="card" style="max-width:760px;margin:auto"><h1>${tt}</h1><p class="muted">${intro}</p>${V().map((v,i)=>`<div class="q"><b>${i+1}. ${esc(role==='parent'?v.pitem:v.item)}</b> <span class="pill gray">${esc(v.name)}</span>${scaleHTML('q_'+v.id,S.C.survey.scale)}</div>`).join('')}
+ <div class="row" style="margin-top:12px"><button class="btn gold" onclick="A.survey('${kind}')">حفظ الإجابات</button><span id="se" class="err"></span></div><p class="small muted">مقياس ذاتي يعطي مؤشرًا على التغير، ولا يُستخدم وحده دليلًا على الأثر.</p></div>`);}
+async function pPassport(){if(!need('student'))return;const pg=await loadS();const me=S.sd.me;
+ view(`<div class="passport"><div class="row"><div style="width:54px;height:54px">${LOGO}</div><div><div class="kufi" style="font-size:24px">جواز القيم</div><div class="small" style="opacity:.85">${esc(S.C.meta.title)} | ${esc(S.C.meta.slogan)}</div></div><span class="sp"></span><div class="small">${esc(S.C.meta.school)}</div></div><div class="gold-line"></div>
+ <div class="row"><div><div class="small" style="opacity:.8">حاملة الجواز</div><div class="kufi" style="font-size:22px">${esc(me.name)}</div><div class="small">${esc(me.cls||'')}</div></div><span class="sp"></span><div><div class="small" style="opacity:.8">التقدم</div><b class="kufi" style="font-size:22px">${ar(pg.nDone)}/${ar(V().length)}</b></div></div>
+ <div class="bar" style="margin-top:8px;background:#ffffff33"><i style="width:${pct(pg.nDone,V().length)}%"></i></div></div>
+ <h2 style="margin-top:18px">الأختام</h2><div class="grid g4" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr))">${pg.st.map(s=>`<div><div class="stamp ${s.complete?'on':''}"><span class="ic">${s.v.icon}</span><b>${esc(s.v.name)}</b><span>${s.complete?'معتمد':s.done?'مكتملة — بانتظار التحدي':s.unlocked?'مفتوحة':'مقفلة'}</span>${s.family?'<span class="fam" title="ختم الأسرة">🏡</span>':''}</div></div>`).join('')}</div>
+ <h2 style="margin-top:18px">الشارات</h2><div class="grid g3">${pg.badges.map(b=>`<div class="badge ${b.on?'':'off'}"><div class="medal">${b.ic}</div><div><b>${esc(b.t)}</b><div class="small muted">${esc(b.d)}</div></div></div>`).join('')}</div>
+ <div class="grid g2" style="margin-top:18px"><div class="card"><h3>🏡 ربط ولي الأمر</h3><p>رمز الأسرة: <b style="font-size:22px;letter-spacing:3px;direction:ltr;display:inline-block">${esc(me.family)}</b></p><p class="small muted">${me.parent_linked?'✓ ولي الأمر مرتبط بحسابك.':'أعطي هذا الرمز لولي أمرك ليدخل من «مشاركة ولي الأمر».'} لإلغاء أي ربط سابق أنشئي رمزًا جديدًا.</p><button class="btn ghost sm" onclick="A.familyNew()">إنشاء رمز أسرة جديد</button></div>
+ <div class="card"><h3>🎓 شهادة الرحلة</h3>${pg.certOK?'<p>مبارك! أكملتِ محطات البرنامج.</p><a class="btn gold" href="#cert">عرض الشهادة وطباعتها</a>':`<p class="small">تُفتح بعد اعتماد تحديات: ${pg.need.map(id=>esc(VB(id).name)).join('، ')}، وإكمال المقياس البعدي.</p>`}</div></div>`);}
+async function pPortfolio(){if(!need('student'))return;const pg=await loadS();const me=S.sd.me;const g=pg.g;
+ const rows=V().map(v=>({label:v.name,vals:[g.pre?+g.pre.data.answers[v.id]||null:null,g.post?+g.post.data.answers[v.id]||null:null,g.follow?+g.follow.data.answers[v.id]||null:null]}));
+ view(`<div class="row noprint"><h1 style="margin:0">📓 دفتر رحلتي</h1><span class="sp"></span><button class="btn ghost sm" onclick="print()">طباعة / حفظ PDF</button></div><p class="muted">${esc(me.name)} — ${esc(me.cls||'')}</p>
+ <div class="card"><h2>قبل الرحلة وبعدها</h2>${g.pre?barsSVG(rows,[{name:'قبل',color:'#b9c9c2'},{name:'بعد',color:'#2e9d6b'},{name:'بعد 4 أسابيع',color:'#c9a227'}]):'<p class="muted">لم يُكمل المقياس القبلي بعد.</p>'}${g.pre&&!g.post?'<p class="small muted">يظهر عمود «بعد» عند إكمال المقياس البعدي.</p>':''}<p class="small muted">1 = أبدًا … 5 = دائمًا. تقدير ذاتي.</p></div>
+ ${pg.st.filter(s=>s.visited).map(s=>{const b=s.b,c=s.v.story.choices[b.story.data.choice];return `<div class="card" style="margin-top:12px;border-inline-start:6px solid ${s.v.color}"><h3>${s.v.icon} ${esc(s.v.name)}</h3>
+  <p><b>اختياري الأول في قصة «${esc(s.v.story.title)}»:</b> ${esc(c?c.t:'')}</p>${b.reflect?`<p><b>ماذا تعلمت:</b> ${esc(b.reflect.data.learned)}</p><p><b>كيف سأتصرف:</b> ${esc(b.reflect.data.future)}</p>`:''}
+  ${['school','home'].map(t=>b[t].sub?`<p><b>${t==='school'?'التحدي المدرسي':'التحدي المنزلي'}:</b> ${(b[t].sub.data.steps||[]).map(esc).join(' ← ')} ${b[t].sub.status==='approved'?'<span class="pill">معتمد</span>':''}</p>${b[t].sub.feedback?`<p class="small">ملاحظة المعلمة: ${esc(b[t].sub.feedback)}</p>`:''}${b[t].sub.data.evidence?`<img class="ev-img" src="${b[t].sub.data.evidence}" alt="شاهد">`:''}`:'').join('')}
+  ${b.pstamp&&b.pstamp.data.note?`<p><b>🏡 كلمة الأسرة:</b> ${esc(b.pstamp.data.note)}</p>`:''}</div>`;}).join('')||'<p class="muted">ابدئي أول محطة ليمتلئ دفترك.</p>'}`);}
+async function pCert(){if(!need('student'))return;const pg=await loadS();if(!pg.certOK){location.hash='#passport';return;}const m=S.C.meta;
+ view(`<div class="noprint row" style="margin-bottom:10px"><button class="btn" onclick="print()">طباعة / حفظ PDF</button></div><div class="cert"><div style="width:70px;margin:auto">${LOGO}</div><div class="muted">${esc(m.school)}</div><h1>شهادة إتمام رحلة القيم</h1><p>تشهد إدارة المدرسة بأن الطالبة</p><div class="nm">${esc(S.sd.me.name)}</div>
+ <p style="margin-top:14px">قد أتمّت محطات «${esc(m.title)} | ${esc(m.slogan)}» بنجاح، وحصلت على <b>${ar(pg.nComplete)}</b> ختمًا مدرسيًا و<b>${ar(pg.nFamily)}</b> ختمًا أسريًا،<br>متمنين لها دوام التميز، وأن تبقى قيمها أثرًا جميلًا في مدرستها وأسرتها ووطنها.</p>
+ <div style="font-size:26px;letter-spacing:6px">${pg.st.filter(s=>s.complete).map(s=>s.v.icon).join(' ')}</div>
+ <div class="row" style="justify-content:space-around;margin-top:30px"><div><div class="muted small">منسقة البرنامج</div><b>${esc(m.coordinator)}</b></div><div><div class="muted small">مديرة المدرسة</div><b>${esc(m.principal)}</b></div></div><p class="small muted">${fmtD(new Date())}</p></div>`);}
+
+// ---------- ولي الأمر ----------
+async function pParent(){if(!need('parent'))return;S.pd=await rpc('qv_p_state',{p_tok:S.sess.token});const pg=prog(S.pd.events);S.pp=pg;
+ if(!pg.g.p_pre)return pSurvey('p_pre');
+ const w=weekNow();let cur=w?pg.st.find(s=>s.v.id===w.v):pg.st.find(s=>s.unlocked&&!s.family)||pg.st[0];const sel=S.tab.pv&&pg.st.find(s=>s.v.id===S.tab.pv);if(sel)cur=sel;const v=cur.v,b=cur.b;
+ const home=b.home.sub;const dl=b.pdlg?b.pdlg.data.done:[];
+ view(`<h1>🏡 شريكتي في القيم</h1><p class="muted">ابنتك: <b>${esc(S.pd.child.name)}</b> — ${esc(S.pd.child.cls||'')}</p>
+ <div class="card"><div class="row"><b>رحلة ابنتك</b><span class="sp"></span><span class="pill">${ar(pg.nDone)} / ${ar(V().length)} محطة</span><span class="pill gold">${ar(pg.nFamily)} ختم أسري</span></div><div class="bar" style="margin-top:8px"><i style="width:${pct(pg.nDone,V().length)}%"></i></div>
+ <label for="pvs">القيمة المعروضة</label><select id="pvs" onchange="S.tab.pv=this.value;pParent()">${pg.st.map(s=>`<option value="${s.v.id}" ${s.v.id===v.id?'selected':''}>${s.v.icon} ${esc(s.v.name)}${w&&w.v===s.v.id?' (قيمة الأسبوع)':''}${s.family?' ✓':''}</option>`).join('')}</select></div>
+ <div class="grid g2" style="margin-top:12px"><div class="card" style="border-top:5px solid ${v.color}"><h2>${v.icon} قيمة ${esc(v.name)}</h2><p><b>قصة الأسبوع:</b> «${esc(v.story.title)}» — ${esc(v.story.text)}</p><p class="small muted">${cur.visited?'✓ قرأت ابنتك القصة'+(cur.b.story.data.good?' واختارت التصرف الإيجابي من أول مرة':''):'لم تقرأ ابنتك القصة بعد'}</p>
+ <h3>النشاط الأسري</h3><p>${esc(v.parent.activity)}</p><h3>تحدي ابنتك المنزلي</h3><p>${esc(v.home.title)}: ${esc(v.home.desc)}</p>
+ ${home?`<p class="small">خطوات ابنتك: ${(home.data.steps||[]).map(esc).join(' ← ')}</p>`:'<p class="small muted">لم تسلّم ابنتك التحدي المنزلي إلكترونيًا بعد، ويمكنكم الختم بعد التنفيذ الفعلي.</p>'}
+ ${b.pstamp?`<p class="ok">✓ أضفتم ختم الأسرة في ${fmtD(b.pstamp.at)}</p>`:`<label for="pn">كلمة تشجيع لابنتك (اختياري)</label><textarea id="pn" maxlength="300"></textarea><button class="btn gold" onclick="A.pStamp('${v.id}')">🏡 نؤكد التنفيذ — ختم الأسرة</button>`}</div>
+ <div class="card"><h2>💬 حوار أسري</h2><p class="small muted">ثلاثة أسئلة للحوار هذا الأسبوع؛ ضعي علامة على ما تحاورتم فيه.</p>${v.parent.dialogue.map((q,i)=>`<label style="font-weight:500;display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="dq${i}" style="width:auto;margin-top:6px" ${dl[i]?'checked':''}> ${esc(q)}</label>`).join('')}
+ <button class="btn sm" style="margin-top:8px" onclick="A.pDialogue('${v.id}')">حفظ الحوار</button>
+ <h3 style="margin-top:16px">💡 اقتراح أو ملاحظة للمدرسة</h3><textarea id="psg" maxlength="500" placeholder="اقتراحك يصل للمنسقة فقط"></textarea><button class="btn ghost sm" onclick="A.pSuggest()">إرسال</button>
+ <h3 style="margin-top:16px">🌿 جدار أثر جميل</h3><p class="small"><a href="#wall">شاركي قصة أثر بلا أسماء</a></p>
+ ${pg.postOK&&!pg.g.p_post?'<div class="note">اكتملت محطات البرنامج: <a href="#survey/p_post">أجيبي عن ملاحظة ما بعد الرحلة</a></div>':''}</div></div>
+ <p class="small muted" style="margin-top:12px">🔒 الخصوصية: ترين تقدم ابنتك فقط، ولا تظهر لكِ بيانات أي طالبة أخرى. لا تُطلب صور لأفراد الأسرة.</p>`);}
+
+// ---------- لوحة الإدارة ----------
+async function loadD(f){if(!S.dd||f)S.dd=await rpc('qv_staff_dash',{p_tok:S.sess.token});return S.dd;}
+function metrics(d,clsId){const cl=clsId?d.classes.filter(c=>c.id===clsId):d.classes;const cids=new Set(cl.map(c=>c.id));const st=d.students.filter(s=>cids.has(s.class_id));const sids=new Set(st.map(s=>s.id));const ev=d.events.filter(e=>sids.has(e.sid));
+ const target=cl.reduce((a,c)=>a+(+c.target||0),0);const P={};st.forEach(s=>P[s.id]=prog(ev.filter(e=>e.sid===s.id)));
+ const part=st.filter(s=>ev.some(e=>e.sid===s.id&&e.actor==='s'&&e.kind!=='pre')).length;const wk=Date.now()-7*864e5;const active=new Set(ev.filter(e=>new Date(e.at)>wk).map(e=>e.sid)).size;
+ const firsts=st.flatMap(s=>P[s.id].st.filter(x=>x.b.story).map(x=>x.b.story.data.good));const refl=ev.filter(e=>e.kind==='reflect').length;
+ const subs=ev.filter(e=>e.kind==='ch_submit');const sch=subs.filter(e=>e.data.type==='school');const appr=sch.filter(e=>e.status==='approved').length;const pend=sch.filter(e=>e.status==='pending').length;
+ const homeSub=subs.filter(e=>e.data.type==='home').length;const stamps=ev.filter(e=>e.kind==='p_stamp').length;const dlg=ev.filter(e=>e.kind==='p_dialogue').length;
+ const rep=sch.filter(e=>e.data.survey&&e.data.survey.repeat!=null);const repY=rep.filter(e=>e.data.survey.repeat===true||e.data.survey.repeat==1).length;
+ const pp=(k)=>st.filter(s=>P[s.id].g[k]).length;
+ const mean=(arr)=>arr.length?arr.reduce((a,b)=>a+b,0)/arr.length:null;
+ const pair=(k1,k2,vid)=>{const xs=[],ys=[];st.forEach(s=>{const a=P[s.id].g[k1],b=P[s.id].g[k2];if(a&&b){const x=+a.data.answers[vid],y=+b.data.answers[vid];if(x&&y){xs.push(x);ys.push(y);}}});return [mean(xs),mean(ys),xs.length];};
+ const perV=V().map(v=>{const [pre,post,n]=pair('pre','post',v.id);const [,fol,nf]=pair('pre','follow',v.id);const [pa,pb,np]=pair('p_pre','p_post',v.id);const vs=st.map(s=>P[s.id].st.find(x=>x.v.id===v.id));
+  return {v,pre,post,n,fol,nf,pa,pb,np,visited:vs.filter(x=>x&&x.visited).length,done:vs.filter(x=>x&&x.done).length,appr:vs.filter(x=>x&&x.approved).length,fam:vs.filter(x=>x&&x.family).length};});
+ const all=(k1,k2)=>{const a=[],b=[];st.forEach(s=>{const x=P[s.id].g[k1],y=P[s.id].g[k2];if(x&&y)V().forEach(v=>{const p=+x.data.answers[v.id],q=+y.data.answers[v.id];if(p&&q){a.push(p);b.push(q);}});});return [mean(a),mean(b)];};
+ return {cl,st,ev,P,target,reg:st.length,part,active,parents:st.filter(s=>s.parent_linked).length,good1:pct(firsts.filter(Boolean).length,firsts.length),nStories:firsts.length,refl,schSub:sch.length,appr,pend,homeSub,stamps,dlg,repY:pct(repY,rep.length),nRep:rep.length,
+  pre:pp('pre'),post:pp('post'),follow:pp('follow'),ppre:pp('p_pre'),ppost:pp('p_post'),perV,prepost:all('pre','post'),postfol:all('post','follow'),ppar:all('p_pre','p_post'),
+  sugg:ev.filter(e=>e.kind==='p_suggest')};}
+async function pStaff(tab){if(!need('staff'))return;let d;try{d=await loadD(true)}catch(e){toast(e.message);if(/جلسة/.test(e.message)){setSess(null);shell();location.hash='#login/staff';}return;}
+ tab=tab||'kpi';const adm=isAdm();const T=[['kpi','📊 المؤشرات'],['review',`📥 المراجعة (${d.events.filter(e=>e.kind==='ch_submit'&&e.status==='pending').length})`],['classes','🏫 الفصول والطالبات'],...(adm?[['content','✏️ المحتوى'],['wall',`🧱 الجدار (${d.wall.filter(w=>w.status==='pending').length})`],['team','👥 الفريق']]:[]),['report','📄 التقرير الختامي'],['account','🔑 حسابي']];
+ const head=`<div class="row"><h1 style="margin:0">لوحة الإدارة</h1><span class="sp"></span><span class="pill gold">${esc(ROLE[d.me.role])}: ${esc(d.me.name)}</span></div><div class="tabs noprint">${T.map(t=>`<button class="${t[0]===tab?'on':''}" onclick="location.hash='#staff/${t[0]}'">${t[1]}</button>`).join('')}</div>`;
+ if(tab==='content')S.CE=JSON.parse(JSON.stringify(S.C));const fn={kpi:sKpi,review:sReview,classes:sClasses,content:sContent,wall:sWall,team:sTeam,report:sReport,account:sAccount}[tab]||sKpi;view(head+'<div id="stab">'+fn(d)+'</div>');if(tab==='content'){A.cEdit(S.tab.cv&&VB(S.tab.cv)?S.tab.cv:V()[0].id,true);}}
+function clsFilter(){return `<select id="cf" onchange="S.tab.cf=this.value;pStaff(location.hash.split('/')[1])" style="max-width:260px"><option value="">كل الفصول</option>${S.dd.classes.map(c=>`<option value="${c.id}" ${S.tab.cf===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>`;}
+function sKpi(d){const m=metrics(d,S.tab.cf);const K=(t,v,f)=>`<div class="kpi"><div class="small muted">${t}</div><b>${v}</b><div class="f">${f}</div></div>`;const f2=(x)=>x==null?'—':x.toFixed(2);
+ return `<div class="row noprint">${clsFilter()}<span class="small muted">تتحدث الأرقام تلقائيًا من ${S.mode==='demo'?'البيانات التجريبية':'قاعدة البيانات'}.</span></div>
+ <h2 style="margin-top:12px">1) الوصول والمشاركة</h2><div class="grid g4">${K('نسبة المشاركة',pct(m.part,m.target)+'%',`المشاركات (${ar(m.part)}) ÷ المستهدف (${ar(m.target)}) × 100`)}${K('المسجلات',ar(m.reg),'طالبات أنشأن حسابًا')}${K('أولياء الأمور',pct(m.parents,m.reg)+'%',`المرتبطون (${ar(m.parents)}) ÷ المسجلات × 100`)}${K('نشطات هذا الأسبوع',ar(m.active),'أي نشاط خلال 7 أيام')}</div>
+ <h2>2) التعلم والفهم</h2><div class="grid g4">${K('الاختيار الإيجابي من أول محاولة',m.good1+'%',`من ${ar(m.nStories)} قصة مقروءة`)}${K('التأملات المكتوبة',ar(m.refl),'إجابات «ماذا تعلمت؟»')}${K('المقياس القبلي',ar(m.pre),'طالبة أكملته')}</div>
+ <h2>3) تطبيق السلوك</h2><div class="grid g4">${K('تحديات مدرسية مسلّمة',ar(m.schSub),`بانتظار المراجعة: ${ar(m.pend)}`)}${K('نسبة الاعتماد',pct(m.appr,m.schSub)+'%',`المعتمد (${ar(m.appr)}) ÷ المسلّم × 100`)}${K('أختام الأسرة',ar(m.stamps),`تحديات منزلية مسلّمة: ${ar(m.homeSub)}`)}${K('حوارات أسرية',ar(m.dlg),'سجّلها أولياء الأمور')}</div>
+ <h2>4) الاستدامة</h2><div class="grid g4">${K('المقياس البعدي',ar(m.post),'طالبة أكملته')}${K('متابعة 4 أسابيع',pct(m.follow,m.post)+'%',`أكملن المتابعة (${ar(m.follow)}) ÷ أكملن البعدي`)}${K('نية الاستمرار',m.repY+'%',`من ${ar(m.nRep)} تسليمًا أجبن «سأكرر السلوك»`)}${K('المتوسط: بعدي ← متابعة',`${f2(m.postfol[0])} ← ${f2(m.postfol[1])}`,'هل حافظ السلوك على مستواه؟')}</div>
+ <div class="card" style="margin-top:14px"><h2>قبل الرحلة وبعدها (عينات مقترنة)</h2><p class="small muted">متوسط تقدير الطالبات لكل قيمة (1–5)، لمن أكملن المقياسين فقط. المتوسط العام: ${f2(m.prepost[0])} ← ${f2(m.prepost[1])}. ملاحظة أولياء الأمور: ${f2(m.ppar[0])} ← ${f2(m.ppar[1])}.</p>
+ ${barsSVG(m.perV.map(r=>({label:r.v.name,vals:[r.pre,r.post,r.fol]})),[{name:'قبلي',color:'#b9c9c2'},{name:'بعدي',color:'#2e9d6b'},{name:'متابعة',color:'#c9a227'}])}</div>
+ <div class="note" style="margin-top:12px"><b>تنبيه منهجي:</b> المقاييس ذاتية التقرير، والنقرات والشارات مؤشرات مشاركة لا دليل أثر. ارتفاع المتوسطات يُقرأ مؤشرًا على التغير، ولا يثبت وحده أن البرنامج هو السبب؛ يُدعم بالشواهد المعتمدة وملاحظات المعلمات وأولياء الأمور.</div>
+ ${m.sugg.length?`<div class="card" style="margin-top:12px"><h3>💡 اقتراحات أولياء الأمور (${ar(m.sugg.length)})</h3>${m.sugg.slice(-10).reverse().map(e=>`<p class="small">• ${esc(e.data.text)} <span class="muted">(${fmtD(e.at)})</span></p>`).join('')}</div>`:''}`;}
+function sName(d,sid){const s=d.students.find(s=>s.id===sid);const c=s&&d.classes.find(c=>c.id===s.class_id);return s?`${esc(s.name)} <span class="muted small">(${esc(c?c.name:'')})</span>`:'—';}
+function sReview(d){const q=d.events.filter(e=>e.kind==='ch_submit'&&e.status==='pending').sort((a,b)=>a.at<b.at?-1:1);const done=d.events.filter(e=>e.kind==='ch_submit'&&e.data.type==='school'&&['approved','returned'].includes(e.status)).sort((a,b)=>a.at>b.at?-1:1).slice(0,15);
+ return `<p class="muted">التحديات المدرسية المسلّمة بانتظار اعتمادك. الاعتماد يمنح الطالبة ختم المحطة.</p>${q.map(e=>{const v=VB(e.value)||{name:e.value,icon:''};const sv=e.data.survey||{};return `<div class="card" style="margin-bottom:10px" id="rv_${e.id}"><div class="row"><b>${v.icon} ${esc(v.name)}</b> — ${sName(d,e.sid)}<span class="sp"></span><span class="small muted">${fmtD(e.at)}</span></div>
+  <ol class="step-list">${(e.data.steps||[]).map(s=>`<li>${esc(s)}</li>`).join('')||'<li class="muted">بلا خطوات</li>'}</ol><p class="small">السهولة: ${sv.easy||'—'}/5 · تقييم ذاتي: ${'★'.repeat(e.data.rating||0)} · أداة الأثر: قبل ${e.data.before||'—'} ← بعد ${e.data.after||'—'} · نية التكرار: ${sv.repeat==null?'—':(sv.repeat==true||sv.repeat==1?'نعم':'غير متأكدة')}</p>
+  ${e.has_ev?`<button class="btn ghost sm" onclick="A.loadEv('${e.id}')">عرض الشاهد</button><div id="ev_${e.id}"></div>`:''}
+  <label>ملاحظتك للطالبة</label><input id="fb_${e.id}" maxlength="500" placeholder="مثال: أحسنتِ، خطوات واضحة"><div class="row" style="margin-top:8px"><button class="btn sm" onclick="A.review('${e.id}','approved')">✓ اعتماد ومنح الختم</button><button class="btn ghost sm" onclick="A.review('${e.id}','returned')">↩ إعادة للتحسين</button></div></div>`;}).join('')||'<div class="lock-note">لا توجد تحديات بانتظار المراجعة 🎉</div>'}
+ ${done.length?`<h3 style="margin-top:16px">آخر ما راجعتِه</h3><div class="tbl"><table><tr><th>الطالبة</th><th>القيمة</th><th>الحالة</th><th>الملاحظة</th></tr>${done.map(e=>`<tr><td>${sName(d,e.sid)}</td><td>${esc((VB(e.value)||{}).name||'')}</td><td>${e.status==='approved'?'<span class="pill">معتمد</span>':'<span class="pill red">مُعاد</span>'}</td><td class="small">${esc(e.feedback||'')}</td></tr>`).join('')}</table></div>`:''}`;}
+function sClasses(d){const m=metrics(d);return `<div class="card"><h3>إنشاء فصل</h3><div class="row"><input id="cn" placeholder="اسم الفصل، مثل: أول ثانوي ٣" style="flex:2;min-width:180px"><input id="ct" type="number" min="1" value="30" style="flex:1;min-width:90px" title="العدد المستهدف"><button class="btn" onclick="A.classNew()">إنشاء</button></div><p class="small muted">العدد المستهدف يُستخدم في حساب نسبة المشاركة. ستحصلين على رمز تعطينه للطالبات.</p><span id="cle" class="err"></span></div>
+ ${d.classes.map(c=>{const st=m.st.filter(s=>s.class_id===c.id);return `<div class="card" style="margin-top:12px"><div class="row"><h3 style="margin:0">${esc(c.name)}</h3><span class="pill gold" style="font-size:16px;direction:ltr">${esc(c.code)}</span><span class="small muted">المعلمة: ${esc(c.teacher||'')} · ${ar(st.length)}/${ar(c.target)} طالبة</span><span class="sp"></span><button class="btn red sm" onclick="A.classDel('${c.id}')">حذف الفصل</button></div>
+  <div class="tbl"><table><tr><th>الطالبة</th><th>قبلي</th><th>محطات</th><th>أختام مدرسية</th><th>أختام أسرية</th><th>بعدي</th><th>متابعة</th><th>ولي الأمر</th><th></th></tr>${st.map(s=>{const p=m.P[s.id];return `<tr><td>${esc(s.name)}</td><td>${p.g.pre?'✓':''}</td><td>${ar(p.nDone)}</td><td>${ar(p.nComplete)}</td><td>${ar(p.nFamily)}</td><td>${p.g.post?'✓':''}</td><td>${p.g.follow?'✓':''}</td><td>${s.parent_linked?'✓':''}</td><td><button class="btn ghost sm" onclick="A.sReset('${s.id}')" title="تتيح للطالبة اختيار رمز سري جديد">إعادة الرمز</button> <button class="btn ghost sm" onclick="A.sDel('${s.id}')">حذف</button></td></tr>`;}).join('')||'<tr><td colspan="9" class="muted">لم تنضم طالبات بعد</td></tr>'}</table></div></div>`;}).join('')}`;}
+function sWall(d){return `<p class="muted">تُنشر المشاركات بلا أسماء بعد اعتمادك. احذفي أي مشاركة تتضمن اسمًا أو معلومة شخصية.</p>${d.wall.map(w=>`<div class="wall-post" style="margin-bottom:10px">${esc(w.text)}<div class="row small" style="margin-top:6px"><span class="muted">${w.role==='parent'?'ولي أمر':'طالبة'} · ${fmtD(w.at)}</span><span class="pill ${w.status==='approved'?'':w.status==='pending'?'gold':'red'}">${{approved:'منشور',pending:'بانتظار المراجعة',rejected:'مرفوض'}[w.status]}</span><span class="sp"></span>${w.status!=='approved'?`<button class="btn sm" onclick="A.wallMod('${w.id}','approved')">نشر</button>`:''}${w.status!=='rejected'?`<button class="btn ghost sm" onclick="A.wallMod('${w.id}','rejected')">رفض</button>`:''}<button class="btn red sm" onclick="A.wallMod('${w.id}','deleted')">حذف</button></div></div>`).join('')||'<p class="muted">لا توجد مشاركات.</p>'}`;}
+function sTeam(d){return `<div class="card"><h3>إضافة / تعديل حساب</h3><div class="grid g4"><div><label>اسم المستخدم (إنجليزي)</label><input id="tu" style="direction:ltr"></div><div><label>الاسم</label><input id="tn"></div><div><label>الدور</label><select id="tr"><option value="coordinator">منسقة البرنامج</option><option value="principal">مديرة المدرسة</option><option value="teacher" selected>معلمة</option></select></div><div><label>كلمة المرور (6+)</label><input id="tp" type="text" autocomplete="off"></div></div><div class="row" style="margin-top:10px"><button class="btn" onclick="A.teamSave()">حفظ</button><span id="tme" class="err"></span></div><p class="small muted">لتعديل حساب موجود اكتبي اسم المستخدم نفسه؛ اتركي كلمة المرور فارغة إن لم ترغبي بتغييرها.</p></div>
+ <div class="tbl" style="margin-top:12px"><table><tr><th>المستخدم</th><th>الاسم</th><th>الدور</th><th>الحالة</th><th></th></tr>${d.staff.map(s=>`<tr><td style="direction:ltr;text-align:right">${esc(s.user)}</td><td>${esc(s.name)}</td><td>${esc(ROLE[s.role])}</td><td>${s.active?'<span class="pill">نشط</span>':'<span class="pill gray">معطّل</span>'}</td><td>${s.user!==d.me.user?`<button class="btn ghost sm" onclick="A.teamToggle('${esc(s.user)}','${s.role}',${!s.active})">${s.active?'تعطيل':'تفعيل'}</button>`:''}</td></tr>`).join('')}</table></div>`;}
+function sAccount(d){return `<div class="card" style="max-width:460px"><h3>تغيير كلمة المرور</h3><label>الحالية</label><input id="ao" type="password"><label>الجديدة (6 أحرف فأكثر)</label><input id="an" type="password"><div class="row" style="margin-top:10px"><button class="btn" onclick="A.pw()">حفظ</button><span id="ae" class="err"></span></div></div>`;}
+function sReport(d){const m=metrics(d,S.tab.cf);const M=S.C.meta;const f2=(x)=>x==null?'—':x.toFixed(2);const dd=m.ev.map(e=>e.at).sort();
+ return `<div class="row noprint">${clsFilter()}<button class="btn" onclick="print()">🖨️ طباعة / حفظ PDF</button><button class="btn ghost" onclick="A.csv('students')">⬇️ Excel: ملخص الطالبات</button><button class="btn ghost" onclick="A.csv('events')">⬇️ Excel: سجل الأنشطة</button><button class="btn ghost" onclick="A.csv('values')">⬇️ Excel: مؤشرات القيم</button></div>
+ <div class="card" style="margin-top:12px"><div class="row"><div style="width:60px">${LOGO}</div><div><h1 style="margin:0">التقرير الختامي — ${esc(M.title)} | ${esc(M.slogan)}</h1><div class="muted">${esc(M.school)} · ${S.tab.cf?esc((d.classes.find(c=>c.id===S.tab.cf)||{}).name):'جميع الفصول'} · الفترة: ${fmtD(dd[0])} – ${fmtD(dd[dd.length-1])}</div></div></div>
+ ${S.mode==='demo'?'<div class="note" style="margin-top:8px"><b>تنبيه:</b> هذا التقرير مبني على بيانات تجريبية افتراضية للعرض فقط.</div>':''}
+ <h2>أولًا: الوصول والمشاركة</h2><table><tr><th>المؤشر</th><th>القيمة</th><th>طريقة الحساب</th></tr><tr><td>نسبة المشاركة</td><td>${pct(m.part,m.target)}%</td><td>${ar(m.part)} ÷ ${ar(m.target)} × 100</td></tr><tr><td>نسبة أولياء الأمور المرتبطين</td><td>${pct(m.parents,m.reg)}%</td><td>${ar(m.parents)} ÷ ${ar(m.reg)} × 100</td></tr></table>
+ <h2>ثانيًا: التعلم والفهم</h2><table><tr><td>الاختيار الإيجابي من أول محاولة</td><td>${m.good1}%</td><td>من ${ar(m.nStories)} قصة</td></tr><tr><td>التأملات المكتوبة</td><td>${ar(m.refl)}</td><td>عدد</td></tr></table>
+ <h2>ثالثًا: تطبيق السلوك</h2><table><tr><td>التحديات المدرسية المعتمدة</td><td>${ar(m.appr)} من ${ar(m.schSub)} (${pct(m.appr,m.schSub)}%)</td><td>المعتمد ÷ المسلّم × 100</td></tr><tr><td>أختام الأسرة</td><td>${ar(m.stamps)}</td><td>تأكيد ولي الأمر لتنفيذ التحدي المنزلي</td></tr><tr><td>الحوارات الأسرية المسجلة</td><td>${ar(m.dlg)}</td><td>عدد</td></tr></table>
+ <h2>رابعًا: الاستدامة</h2><table><tr><td>إكمال متابعة 4 أسابيع</td><td>${pct(m.follow,m.post)}%</td><td>${ar(m.follow)} ÷ ${ar(m.post)} × 100</td></tr><tr><td>متوسط بعدي ← متابعة</td><td>${f2(m.postfol[0])} ← ${f2(m.postfol[1])}</td><td>عينات مقترنة</td></tr><tr><td>نية الاستمرار</td><td>${m.repY}%</td><td>من ${ar(m.nRep)} تسليمًا</td></tr></table>
+ <h2>خامسًا: قبل الرحلة وبعدها لكل قيمة</h2>${barsSVG(m.perV.map(r=>({label:r.v.name,vals:[r.pre,r.post,r.fol]})),[{name:'قبلي',color:'#b9c9c2'},{name:'بعدي',color:'#2e9d6b'},{name:'متابعة',color:'#c9a227'}])}
+ <div class="tbl"><table><tr><th>القيمة</th><th>زرن الجزيرة</th><th>أكملن</th><th>تحدٍّ معتمد</th><th>ختم أسري</th><th>قبلي</th><th>بعدي</th><th>متابعة</th><th>ولي الأمر قبل ← بعد</th><th>ن</th></tr>${m.perV.map(r=>`<tr><td>${esc(r.v.name)}</td><td>${ar(r.visited)}</td><td>${ar(r.done)}</td><td>${ar(r.appr)}</td><td>${ar(r.fam)}</td><td>${f2(r.pre)}</td><td>${f2(r.post)}</td><td>${f2(r.fol)}</td><td>${f2(r.pa)} ← ${f2(r.pb)}</td><td>${ar(r.n)}</td></tr>`).join('')}</table></div>
+ <h2>سادسًا: قراءة النتائج وحدودها</h2><p>تعرض المؤشرات مستويات منفصلة: الوصول، والفهم، والتطبيق، والاستدامة. المتوسطات القبلية والبعدية مأخوذة من تقدير ذاتي للطالبات (ون = عدد من أكملن المقياسين)، ومن ملاحظة أولياء الأمور، ولا تثبت وحدها علاقة سببية بين البرنامج والتغير؛ إذ قد تتأثر بعوامل أخرى. تُقرأ النتائج مع الشواهد المعتمدة من المعلمات وأختام الأسر، ويُوصى بمقارنة مع فصل لم يشارك إن أمكن.</p>
+ <h2>سابعًا: التوصيات</h2><p contenteditable="true" style="border:1px dashed var(--line);border-radius:10px;padding:8px;min-height:60px">اكتبي التوصيات هنا قبل الطباعة…</p>
+ <div class="row" style="justify-content:space-around;margin-top:30px"><div class="center"><div class="muted small">منسقة البرنامج</div><b>${esc(M.coordinator)}</b></div><div class="center"><div class="muted small">مديرة المدرسة</div><b>${esc(M.principal)}</b></div></div><p class="small muted center">أُعد في ${fmtD(new Date())}</p></div>`;}
+function sContent(d){const C=S.CE||S.C;return `<div class="note">تعديلاتك هنا تظهر لجميع المستخدمات فور الحفظ. ${esc(C.meta.note||'')}</div>
+ <div class="grid g2" style="margin-top:12px"><div class="card"><h3>بيانات عامة</h3>${[['title','اسم المنصة'],['slogan','الشعار'],['tag','العبارة الفرعية'],['welcome','عبارة الترحيب'],['school','المدرسة'],['coordinator','منسقة البرنامج'],['principal','مديرة المدرسة']].map(f=>`<label>${f[1]}</label><input data-meta="${f[0]}" value="${esc(C.meta[f[0]])}">`).join('')}<label>الرسائل الأسبوعية (سطر لكل رسالة)</label><textarea id="cmsg">${esc((C.messages||[]).join('\n'))}</textarea></div>
+ <div class="card"><h3>الخطة الأسبوعية</h3><p class="small muted">قيم البرنامج الأساسية وتواريخها. تُشترط لإصدار الشهادة.</p><div id="cweeks">${(C.weeks||[]).map((w,i)=>weekRow(w,i)).join('')}</div><button class="btn ghost sm" onclick="A.cWeekAdd()">+ أسبوع</button>
+ <h3 style="margin-top:14px">ترتيب القيم</h3><div id="corder">${C.values.map((v,i)=>`<div class="row" style="margin:4px 0"><span>${v.icon} ${esc(v.name)}</span><span class="sp"></span><button class="btn ghost sm" onclick="A.cMove(${i},-1)">↑</button><button class="btn ghost sm" onclick="A.cMove(${i},1)">↓</button></div>`).join('')}</div></div></div>
+ <div class="card" style="margin-top:12px"><div class="row"><h3 style="margin:0">تحرير محطة</h3><select id="cvs" onchange="A.cEdit(this.value)" style="max-width:280px">${C.values.map(v=>`<option value="${v.id}">${v.icon} ${esc(v.name)}</option>`).join('')}</select><button class="btn ghost sm" onclick="A.cAdd()">+ قيمة جديدة</button><button class="btn red sm" onclick="A.cDel()">حذف المحطة</button></div><div id="cform"></div></div>
+ <div class="row" style="margin-top:12px;position:sticky;bottom:10px"><button class="btn gold" onclick="A.cSave()">💾 حفظ كل التعديلات</button><button class="btn ghost" onclick="A.cReset()">استعادة المحتوى الافتراضي</button><span id="cse" class="err"></span></div>`;}
+function weekRow(w,i,vals){vals=vals||(S.CE||S.C).values;return `<div class="row" style="margin:4px 0" data-week="${i}"><b>أ${i+1}</b><select data-w="v" style="flex:2;min-width:140px">${vals.map(v=>`<option value="${v.id}" ${v.id===w.v?'selected':''}>${esc(v.name)}</option>`).join('')}</select><input type="date" data-w="start" value="${esc(w.start||'')}" style="flex:1;min-width:130px"><input type="date" data-w="end" value="${esc(w.end||'')}" style="flex:1;min-width:130px"><button class="btn ghost sm" onclick="this.parentNode.remove()">✕</button></div>`;}
+
+// ---------- الإجراءات ----------
+const A={
+ async login(role){const e=$('#le');e.textContent='';const b=$('#lb');b.disabled=true;
+  try{if(role==='student'){const r=await rpc('qv_s_join',{p_code:$('#lc').value,p_name:$('#ln').value,p_pin:$('#lp').value});setSess({role,token:r.token,name:r.name});location.hash='#map';}
+   else if(role==='parent'){const r=await rpc('qv_p_link',{p_family:$('#lf').value,p_pin:$('#lp').value});setSess({role,token:r.token,name:'ولي أمر '+r.child});location.hash='#parent';}
+   else{const r=await rpc('qv_staff_login',{p_user:$('#lu').value,p_pw:$('#lp').value});setSess({role:'staff',token:r.token,name:r.name,srole:r.role});location.hash='#staff';}
+   shell();}catch(x){e.textContent=x.message;}b.disabled=false;},
+ logout(){setSess(null);shell();location.hash='#home';},
+ island(i){const s=S.sp&&S.sp.st[i];if(!S.sess||S.sess.role!=='student'){location.hash='#login/student';return;}if(!s)return;if(!s.unlocked){toast('🔒 أكملي جزيرة «'+V()[i-1].name+'» أولًا');return;}location.hash='#station/'+s.v.id;},
+ async choose(id,i,save){const v=VB(id);const c=v.story.choices[i];document.querySelectorAll('#choices .choice').forEach((b,k)=>{b.classList.remove('good','bad');if(k===i)b.classList.add(c.good?'good':'bad');});$('#outc').innerHTML=outcome(c);
+  if(save&&S.sess&&S.sess.role==='student'){try{await rpc('qv_s_log',{p_tok:S.sess.token,p_kind:'story',p_value:id,p_data:{choice:i,good:!!c.good}});const first=!S.sp.by[id].story;await loadS(true);if(first){$('#outc').insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:10px"><a class="btn" href="#station/${id}/reflect">التالي: التأمل ←</a></div>`);}}catch(x){toast(x.message)}}},
+ async reflect(id){const l=$('#rl').value.trim(),f=$('#rf').value.trim();if(l.length<5||f.length<5){$('#re').textContent='اكتبي جملة واحدة على الأقل في كل سؤال';return;}
+  try{await rpc('qv_s_log',{p_tok:S.sess.token,p_kind:'reflect',p_value:id,p_data:{learned:l,future:f}});await loadS(true);toast('✓ حُفظ التأمل');pStation(id,'reflect');}catch(x){$('#re').textContent=x.message}},
+ async chStart(id,t){try{await rpc('qv_s_log',{p_tok:S.sess.token,p_kind:'ch_start',p_value:id,p_data:{type:t}});await loadS(true);pStation(id,t);}catch(x){toast(x.message)}},
+ async chStep(id,t){const x=$('#stp').value.trim();if(x.length<3)return toast('اكتبي الخطوة');try{await rpc('qv_s_log',{p_tok:S.sess.token,p_kind:'ch_step',p_value:id,p_data:{type:t,text:x}});await loadS(true);pStation(id,t);}catch(e){toast(e.message)}},
+ star(i){S.tab.star=i;document.querySelectorAll('#stars button').forEach((b,k)=>b.classList.toggle('on',k<i));},
+ async evPick(ev){const f=ev.target.files[0];S.tab.ev=null;if(!f)return;try{const img=await new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=URL.createObjectURL(f);});const M=640,sc=Math.min(1,M/Math.max(img.width,img.height));const c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);S.tab.ev=c.toDataURL('image/jpeg',.62);$('#evp').innerHTML=`<img class="ev-img" src="${S.tab.ev}" alt="معاينة"><br>تأكدي أن الصورة لا تُظهر وجوهًا أو أسماء.`;}catch(e){$('#evp').textContent='تعذر قراءة الصورة';}},
+ async chSubmit(id,t){const e=$('#ce');const c=S.sp.by[id][t];const r=(n)=>{const x=document.querySelector(`input[name=${n}]:checked`);return x?+x.value:null;};
+  if(!c.steps.length){e.textContent='سجّلي خطوة واحدة على الأقل قبل التسليم';return;}if(!S.tab.star){e.textContent='اختاري تقييمك الذاتي';return;}if(r('sv_easy')==null||r('sv_bef')==null||r('sv_aft')==null){e.textContent='أجيبي عن أسئلة الاستبانة المصغرة';return;}
+  const d={type:t,steps:c.steps.map(s=>s.data.text),survey:{easy:r('sv_easy'),help:r('sv_help')===1,repeat:r('sv_rep')==null?null:r('sv_rep')===1},rating:S.tab.star,before:r('sv_bef'),after:r('sv_aft')};if(S.tab.ev)d.evidence=S.tab.ev;
+  try{await rpc('qv_s_log',{p_tok:S.sess.token,p_kind:'ch_submit',p_value:id,p_data:d});S.tab.ev=null;S.tab.star=0;await loadS(true);toast(t==='school'?'✓ وصل التحدي للمعلمة للمراجعة':'✓ سُلّم التحدي، بانتظار ختم الأسرة');pStation(id,t);}catch(x){e.textContent=x.message}},
+ async survey(kind){const ans={};for(const v of V()){const x=document.querySelector(`input[name="q_${v.id}"]:checked`);if(!x){$('#se').textContent='أجيبي عن جميع العبارات ('+v.name+')';return;}ans[v.id]=+x.value;}
+  try{if(kind.startsWith('p_')){await rpc('qv_p_log',{p_tok:S.sess.token,p_kind:kind,p_data:{answers:ans}});toast('✓ شكرًا لكِ');location.hash='#parent';pParent();}
+   else{await rpc('qv_s_log',{p_tok:S.sess.token,p_kind:kind,p_data:{answers:ans}});await loadS(true);toast('✓ حُفظت إجاباتك');location.hash=kind==='pre'?'#map':'#portfolio';if(kind==='pre')pMap();}}catch(x){$('#se').textContent=x.message}},
+ async familyNew(){if(!confirm('سيُلغى ربط ولي الأمر الحالي ويُنشأ رمز جديد. متابعة؟'))return;try{await rpc('qv_s_family_new',{p_tok:S.sess.token});await loadS(true);pPassport();}catch(x){toast(x.message)}},
+ async pStamp(id){try{await rpc('qv_p_log',{p_tok:S.sess.token,p_kind:'p_stamp',p_value:id,p_data:{note:($('#pn').value||'').trim().slice(0,300)}});toast('🏡 أُضيف ختم الأسرة');pParent();}catch(x){toast(x.message)}},
+ async pDialogue(id){const done=[0,1,2].map(i=>!!($('#dq'+i)||{}).checked);if(!done.some(Boolean))return toast('ضعي علامة على سؤال واحد على الأقل');try{await rpc('qv_p_log',{p_tok:S.sess.token,p_kind:'p_dialogue',p_value:id,p_data:{done}});toast('✓ حُفظ الحوار الأسري');pParent();}catch(x){toast(x.message)}},
+ async pSuggest(){const t=$('#psg').value.trim();if(t.length<5)return toast('اكتبي اقتراحك');try{await rpc('qv_p_log',{p_tok:S.sess.token,p_kind:'p_suggest',p_data:{text:t.slice(0,500)}});$('#psg').value='';toast('✓ وصل اقتراحك للمنسقة');}catch(x){toast(x.message)}},
+ async wallPost(){try{await rpc('qv_wall_post',{p_tok:S.sess.token,p_text:$('#wt').value});$('#wt').value='';$('#we').innerHTML='<span class="ok">✓ أُرسلت للمراجعة، وستظهر بعد اعتمادها</span>';}catch(x){$('#we').textContent=x.message}},
+ async loadEv(id){try{const e=await rpc('qv_staff_event',{p_tok:S.sess.token,p_id:id});$('#ev_'+id).innerHTML=e.data.evidence?`<img class="ev-img" src="${e.data.evidence}" alt="شاهد">`:'لا يوجد';}catch(x){toast(x.message)}},
+ async review(id,st){const fb=$('#fb_'+id).value.trim();if(st==='returned'&&fb.length<3)return toast('اكتبي ملاحظة توضح المطلوب');try{await rpc('qv_staff_review',{p_tok:S.sess.token,p_id:id,p_status:st,p_feedback:fb});toast(st==='approved'?'✓ اعتُمد ومُنح الختم':'↩ أُعيد للطالبة');pStaff('review');}catch(x){toast(x.message)}},
+ async classNew(){try{const c=await rpc('qv_class_save',{p_tok:S.sess.token,p_name:$('#cn').value,p_target:$('#ct').value});toast('✓ رمز الفصل: '+c.code);pStaff('classes');}catch(x){$('#cle').textContent=x.message}},
+ async classDel(id){if(!confirm('سيُحذف الفصل وجميع بيانات طالباته نهائيًا. متابعة؟'))return;try{await rpc('qv_class_delete',{p_tok:S.sess.token,p_id:id});pStaff('classes');}catch(x){toast(x.message)}},
+ async sReset(id){if(!confirm('ستختار الطالبة رمزًا سريًا جديدًا عند دخولها القادم. متابعة؟'))return;try{await rpc('qv_student_reset',{p_tok:S.sess.token,p_sid:id});toast('✓ يمكن للطالبة الدخول برمز جديد');}catch(x){toast(x.message)}},
+ async sDel(id){if(!confirm('حذف الطالبة وكل بياناتها نهائيًا؟'))return;try{await rpc('qv_student_delete',{p_tok:S.sess.token,p_sid:id});pStaff('classes');}catch(x){toast(x.message)}},
+ async wallMod(id,st){try{await rpc('qv_wall_moderate',{p_tok:S.sess.token,p_id:id,p_status:st});pStaff('wall');}catch(x){toast(x.message)}},
+ async teamSave(){try{await rpc('qv_staff_save',{p_tok:S.sess.token,p_user:$('#tu').value,p_name:$('#tn').value,p_role:$('#tr').value,p_pw:$('#tp').value||null});toast('✓ حُفظ الحساب');pStaff('team');}catch(x){$('#tme').textContent=x.message}},
+ async teamToggle(u,r,a){try{await rpc('qv_staff_save',{p_tok:S.sess.token,p_user:u,p_role:r,p_active:a});pStaff('team');}catch(x){toast(x.message)}},
+ async pw(){try{await rpc('qv_staff_password',{p_tok:S.sess.token,p_old:$('#ao').value,p_new:$('#an').value});$('#ae').innerHTML='<span class="ok">✓ تم التغيير</span>';}catch(x){$('#ae').textContent=x.message}},
+ csv(kind){const d=S.dd,m=metrics(d,S.tab.cf);const cn=(s)=>(d.classes.find(c=>c.id===s.class_id)||{}).name||'';let rows;
+  if(kind==='students')rows=[['الطالبة','الفصل','المقياس القبلي','محطات مكتملة','أختام مدرسية','أختام أسرية','المقياس البعدي','المتابعة','ولي الأمر مرتبط']].concat(m.st.map(s=>{const p=m.P[s.id];return [s.name,cn(s),p.g.pre?'نعم':'لا',p.nDone,p.nComplete,p.nFamily,p.g.post?'نعم':'لا',p.g.follow?'نعم':'لا',s.parent_linked?'نعم':'لا'];}));
+  else if(kind==='values'){const f=(x)=>x==null?'':x.toFixed(2);rows=[['القيمة','زرن','أكملن','تحدٍّ معتمد','ختم أسري','قبلي','بعدي','متابعة','ن']].concat(m.perV.map(r=>[r.v.name,r.visited,r.done,r.appr,r.fam,f(r.pre),f(r.post),f(r.fol),r.n]));}
+  else{const K={pre:'مقياس قبلي',post:'مقياس بعدي',follow:'متابعة',story:'قصة',reflect:'تأمل',ch_start:'بدء تحدٍّ',ch_step:'خطوة',ch_submit:'تسليم تحدٍّ',p_stamp:'ختم أسرة',p_dialogue:'حوار أسري',p_pre:'ملاحظة ولي أمر قبلية',p_post:'ملاحظة ولي أمر بعدية',p_suggest:'اقتراح'};
+   rows=[['التاريخ','الطالبة','الفصل','المنفذ','النشاط','القيمة','النوع','الحالة','ملاحظة المعلمة','التفاصيل']].concat(m.ev.map(e=>{const s=d.students.find(s=>s.id===e.sid)||{};const dt=e.data||{};return [e.at.slice(0,16).replace('T',' '),s.name,cn(s),e.actor==='p'?'ولي الأمر':'الطالبة',K[e.kind]||e.kind,(VB(e.value)||{}).name||'',dt.type==='home'?'منزلي':dt.type==='school'?'مدرسي':'',e.status||'',e.feedback||'',dt.text||dt.learned||(dt.steps||[]).join(' | ')||dt.note||''];}));}
+  const s='﻿'+rows.map(r=>r.map(x=>{x=String(x==null?'':x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x;}).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download='رحلة_القيم_'+({students:'الطالبات',events:'الأنشطة',values:'القيم'}[kind])+'.csv';document.body.appendChild(a);a.click();a.remove();},
+ // محرر المحتوى (يعمل على نسخة S.CE ثم يحفظ)
+ cEdit(id,noPull){if(!S.CE)S.CE=JSON.parse(JSON.stringify(S.C));if(!noPull)A.cPull();S.tab.cv=id;const v=S.CE.values.find(v=>v.id===id)||S.CE.values[0];if(!v)return;$('#cvs').value=v.id;const F=(k,l,val,ta)=>`<label>${l}</label>${ta?`<textarea data-f="${k}">${esc(val)}</textarea>`:`<input data-f="${k}" value="${esc(val)}">`}`;
+  $('#cform').innerHTML=`<div class="grid g3">${F('name','اسم القيمة',v.name)}${F('icon','الرمز (إيموجي)',v.icon)}${F('badge','اسم الشارة',v.badge)}<div><label>اللون</label><input type="color" data-f="color" value="${esc(v.color)}" style="height:44px"></div><div><label>مشهد القصة</label><select data-f="story.scene">${['class','school','home','community'].map(s=>`<option value="${s}" ${v.story.scene===s?'selected':''}>${{class:'فصل',school:'مدرسة',home:'منزل',community:'مجتمع'}[s]}</option>`).join('')}</select></div></div>
+  ${F('story.title','عنوان القصة',v.story.title)}${F('story.text','نص القصة',v.story.text,1)}
+  ${v.story.choices.map((c,i)=>`<div class="card" style="margin-top:8px;background:var(--g0)"><b>الخيار ${i+1}</b> <label style="display:inline;font-weight:500"><input type="radio" name="cgood" value="${i}" ${c.good?'checked':''} style="width:auto"> هو التصرف الإيجابي</label>${F('story.choices.'+i+'.t','نص الخيار',c.t)}${F('story.choices.'+i+'.outcome','النتيجة',c.outcome)}${F('story.choices.'+i+'.explain','التفسير',c.explain)}</div>`).join('')}
+  <div class="grid g2">${F('school.title','التحدي المدرسي: العنوان',v.school.title)}${F('home.title','التحدي المنزلي: العنوان',v.home.title)}${F('school.desc','وصف التحدي المدرسي',v.school.desc,1)}${F('home.desc','وصف التحدي المنزلي',v.home.desc,1)}</div>
+  ${F('parent.activity','نشاط ولي الأمر',v.parent.activity,1)}${[0,1,2].map(i=>F('parent.dialogue.'+i,'سؤال الحوار الأسري '+(i+1),v.parent.dialogue[i]||'')).join('')}
+  ${F('item','عبارة المقياس (للطالبة)',v.item)}${F('pitem','عبارة المقياس (لولي الأمر)',v.pitem)}`;},
+ cPull(){if(!S.CE||!$('#cform'))return;const v=S.CE.values.find(v=>v.id===S.tab.cv);if(v){document.querySelectorAll('#cform [data-f]').forEach(el=>{const p=el.dataset.f.split('.');let o=v;for(let i=0;i<p.length-1;i++)o=o[p[i]];o[p[p.length-1]]=el.value;});const g=document.querySelector('#cform input[name=cgood]:checked');if(g)v.story.choices.forEach((c,i)=>c.good=i===+g.value);}
+  document.querySelectorAll('[data-meta]').forEach(el=>S.CE.meta[el.dataset.meta]=el.value);const mm=$('#cmsg');if(mm)S.CE.messages=mm.value.split('\n').map(x=>x.trim()).filter(Boolean);
+  const ws=[...document.querySelectorAll('#cweeks [data-week]')];if(ws.length||$('#cweeks'))S.CE.weeks=ws.map((r,i)=>({w:i+1,v:r.querySelector('[data-w=v]').value,start:r.querySelector('[data-w=start]').value,end:r.querySelector('[data-w=end]').value}));},
+ cWeekAdd(){$('#cweeks').insertAdjacentHTML('beforeend',weekRow({v:S.CE.values[0].id},$('#cweeks').children.length,S.CE.values));},
+ cMove(i,dir){A.cPull();const a=S.CE.values,j=i+dir;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];A.cRender();},
+ cAdd(){A.cPull();const id='v'+Date.now().toString(36);S.CE.values.push({id,name:'قيمة جديدة',icon:'⭐',color:'#2e9d6b',badge:'شارة جديدة',story:{title:'عنوان القصة',scene:'school',text:'نص القصة…',choices:[0,1,2].map(i=>({t:'خيار '+(i+1),good:i===0,outcome:'',explain:''}))},school:{title:'',desc:''},home:{title:'',desc:''},parent:{activity:'',dialogue:['','','']},item:'',pitem:''});S.tab.cv=id;A.cRender();},
+ cDel(){if(S.CE.values.length<=1)return toast('يجب أن تبقى قيمة واحدة على الأقل');if(!confirm('حذف هذه المحطة من الرحلة؟ (تبقى بيانات الطالبات السابقة محفوظة)'))return;A.cPull();S.CE.values=S.CE.values.filter(v=>v.id!==S.tab.cv);S.CE.weeks=(S.CE.weeks||[]).filter(w=>w.v!==S.tab.cv);S.tab.cv=S.CE.values[0].id;A.cRender();},
+ cRender(){$('#stab').innerHTML=sContent(S.dd);A.cEdit(S.tab.cv,true);},
+ async cSave(){A.cPull();for(const v of S.CE.values){if(!v.name.trim()||!v.story.text.trim())return $('#cse').textContent='أكملي اسم القيمة ونص القصة في: '+(v.name||'قيمة بلا اسم');}
+  try{await rpc('qv_content_set',{p_tok:S.sess.token,p_content:S.CE});S.C=S.CE;S.CE=null;toast('✓ حُفظ المحتوى ونُشر');shell();pStaff('content');}catch(x){$('#cse').textContent=x.message}},
+ async cReset(){if(!confirm('استعادة المحتوى الافتراضي وإلغاء كل التعديلات؟'))return;try{await rpc('qv_content_set',{p_tok:S.sess.token,p_content:null});S.C=JSON.parse(JSON.stringify(QV_DEFAULT));S.CE=null;toast('✓ استُعيد المحتوى الافتراضي');pStaff('content');}catch(x){toast(x.message)}},
+ demoInfo(){alert('حسابات العرض التجريبي:\n\nطالبة: رمز الفصل QV101 — الاسم: نورة — الرمز 1111\nولي أمر: رمز الأسرة NOURA1 — الرمز 2222\nمديرة: mudira / 1234\nمنسقة: munassiqa / 1234\nمعلمة: muallima / 1234\n\nأو أنشئي طالبة جديدة برمز الفصل QV101 أو QV202 وأي اسم.');},
+ demoReset(){if(!confirm('حذف كل ما أُضيف وإعادة البيانات التجريبية؟'))return;DEMO.reset();setSess(null);S.C=JSON.parse(JSON.stringify(QV_DEFAULT));shell();location.hash='#home';route();},
+ goLive(){LS.set('qv_mode',null);location.href=location.pathname;}
+};
+
+// ---------- التوجيه ----------
+async function route(){S.CE=null;const h=(location.hash||'#home').slice(1).split('/');shell();
+ try{switch(h[0]){case 'home':return pHome();case 'impact':return pImpact();case 'wall':return pWall();case 'stories':return pStories();case 'story':return pStoryPublic(h[1]);
+  case 'login':if(S.sess&&S.sess.role===h[1]){location.hash=h[1]==='student'?'#map':h[1]==='parent'?'#parent':'#staff';return;}return pLogin(h[1]||'student');
+  case 'map':return pMap();case 'station':return pStation(h[1],h[2]);case 'survey':return pSurvey(h[1]);case 'passport':return pPassport();case 'portfolio':return pPortfolio();case 'cert':return pCert();
+  case 'parent':return pParent();case 'staff':return pStaff(h[1]);default:return pHome();}}
+ catch(e){if(/جلسة/.test(e.message)){setSess(null);shell();toast(e.message);location.hash='#login/'+(h[0]==='parent'?'parent':h[0]==='staff'?'staff':'student');return;}view(`<div class="card"><h2>تعذر تحميل الصفحة</h2><p class="err">${esc(e.message)}</p><button class="btn" onclick="route()">إعادة المحاولة</button></div>`);}}
+async function boot(){const q=new URLSearchParams(location.search);const want=q.get('mode')||LS.get('qv_mode');
+ try{await live('qv_public_stats');S.liveOK=true;}catch(e){S.liveOK=false;S.liveErr=e.status===404?'not_setup':'offline';}
+ S.mode=(want==='demo'||!S.liveOK)?'demo':'live';if(q.get('mode')==='demo')LS.set('qv_mode','demo');
+ S.sess=LS.get(sessKey());let c=null;try{c=await rpc('qv_content_get')}catch(e){}S.C=c&&c.values&&c.values.length?c:JSON.parse(JSON.stringify(QV_DEFAULT));
+ $('#foot').innerHTML=`${esc(S.C.meta.school)} — إعداد: ${esc(S.C.meta.coordinator)} · مديرة المدرسة: ${esc(S.C.meta.principal)}<br><a href="#login/staff">دخول الإدارة والمعلمات</a> · ${S.mode==='live'?'<a href="?mode=demo">تجربة الوضع التجريبي</a>':'<a href="#" onclick="A.demoInfo();return false">حسابات التجربة</a>'} · <a href="#impact">منهجية قياس الأثر</a>`;
+ window.addEventListener('hashchange',route);route();}
+boot();
+</script></body></html>
