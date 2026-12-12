@@ -171,6 +171,9 @@ grant execute on function qv_staff_delete(text,text) to anon,authenticated;
 
 -- كل معلمة ترى جميع الفصول؛ الإنشاء والتعديل والحذف للإدارة
 create or replace function qv_in_scope(u qv_staff,p_class uuid) returns boolean language sql stable security definer set search_path=public as $$ select u.id is not null and u.active $$;
+
+-- تغيير كلمة المرور إلزاميًا عند أول دخول
+alter table qv_staff add column if not exists must_change boolean not null default false;
 -- حساب المنسقة الأول (اسم المستخدم: seada)
 insert into qv_staff(username,name,role,pw_hash) select 'seada','سعدى متعب المطيري','coordinator',extensions.crypt(admin_pw,extensions.gen_salt('bf')) from _qcfg
  on conflict(username) do update set pw_hash=excluded.pw_hash,active=true,fails=0,locked_until=null;
