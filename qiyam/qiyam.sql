@@ -154,6 +154,20 @@ declare u qv_staff:=qv_staff_by(p_tok); begin if u.pw_hash<>crypt(coalesce(p_old
 do $$ declare f text; begin foreach f in array array['qv_rand(int)','qv_tok()','qv_ev(qv_events,boolean)','qv_staff_by(text)','qv_is_adm(qv_staff)','qv_in_scope(qv_staff,uuid)','qv_s(text)','qv_p(text)'] loop execute 'revoke execute on function '||f||' from public,anon,authenticated'; end loop; end $$;
 do $$ declare f text; begin foreach f in array array['qv_public_stats()','qv_content_get()','qv_s_join(text,text,text)','qv_s_state(text)','qv_s_log(text,text,text,jsonb)','qv_s_family_new(text)','qv_p_link(text,text)','qv_p_state(text)','qv_p_log(text,text,text,jsonb)','qv_wall_post(text,text)','qv_staff_login(text,text)','qv_staff_dash(text)','qv_staff_event(text,uuid)','qv_staff_review(text,uuid,text,text)','qv_class_save(text,text,int)','qv_class_delete(text,uuid)','qv_student_reset(text,uuid)','qv_student_delete(text,uuid)','qv_content_set(text,jsonb)','qv_wall_moderate(text,uuid,text)','qv_staff_save(text,text,text,text,text,boolean)','qv_staff_password(text,text,text)'] loop execute 'grant execute on function '||f||' to anon,authenticated'; end loop; end $$;
 
+create or replace function qv_class_update(p_tok text,p_id uuid,p_name text,p_target int,p_teacher uuid default null,p_set_teacher boolean default false) returns jsonb language plpgsql security definer set search_path=public as $$
+declare u qv_staff:=qv_staff_by(p_tok); begin if not qv_in_scope(u,p_id) then raise exception 'لا صلاحية'; end if;
+ if length(btrim(coalesce(p_name,'')))<2 then raise exception 'اكتبي اسم الفصل'; end if;
+ if p_set_teacher and qv_is_adm(u) and p_teacher is not null and not exists(select 1 from qv_staff where id=p_teacher) then raise exception 'المعلمة غير موجودة'; end if;
+ update qv_classes set name=btrim(p_name),target=greatest(1,coalesce(p_target,target)),teacher_id=case when p_set_teacher and qv_is_adm(u) then p_teacher else teacher_id end where id=p_id;
+ return '{"ok":true}'; end $$;
+create or replace function qv_staff_delete(p_tok text,p_user text) returns jsonb language plpgsql security definer set search_path=public as $$
+declare u qv_staff:=qv_staff_by(p_tok); s qv_staff; begin if not qv_is_adm(u) then raise exception 'لا صلاحية'; end if;
+ select * into s from qv_staff where username=lower(btrim(coalesce(p_user,''))); if s.id is null then raise exception 'الحساب غير موجود'; end if;
+ if s.id=u.id then raise exception 'لا يمكنك حذف حسابك'; end if;
+ delete from qv_staff where id=s.id; return '{"ok":true}'; end $$;
+grant execute on function qv_class_update(text,uuid,text,int,uuid,boolean) to anon,authenticated;
+grant execute on function qv_staff_delete(text,text) to anon,authenticated;
+
 -- حساب المنسقة الأول (اسم المستخدم: seada)
 insert into qv_staff(username,name,role,pw_hash) select 'seada','سعدى متعب المطيري','coordinator',extensions.crypt(admin_pw,extensions.gen_salt('bf')) from _qcfg
  on conflict(username) do update set pw_hash=excluded.pw_hash,active=true,fails=0,locked_until=null;
