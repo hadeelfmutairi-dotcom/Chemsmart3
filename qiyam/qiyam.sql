@@ -168,6 +168,9 @@ declare u qv_staff:=qv_staff_by(p_tok); s qv_staff; begin if not qv_is_adm(u) th
 grant execute on function qv_class_update(text,uuid,text,int,uuid,boolean) to anon,authenticated;
 grant execute on function qv_staff_delete(text,text) to anon,authenticated;
 
+
+-- كل معلمة ترى جميع الفصول؛ الإنشاء والتعديل والحذف للإدارة
+create or replace function qv_in_scope(u qv_staff,p_class uuid) returns boolean language sql stable security definer set search_path=public as $$ select u.id is not null and u.active $$;
 -- حساب المنسقة الأول (اسم المستخدم: seada)
 insert into qv_staff(username,name,role,pw_hash) select 'seada','سعدى متعب المطيري','coordinator',extensions.crypt(admin_pw,extensions.gen_salt('bf')) from _qcfg
  on conflict(username) do update set pw_hash=excluded.pw_hash,active=true,fails=0,locked_until=null;
